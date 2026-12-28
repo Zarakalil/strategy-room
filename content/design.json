@@ -1,0 +1,21 @@
+{
+ "pink": "#c4a8e0",
+ "red": "#643a65",
+ "plum": "#1a0a2e",
+ "blush": "#2a1445",
+ "blue": "#2435e8",
+ "order": [
+  "freedom",
+  "how",
+  "sounds-like-you",
+  "services",
+  "who",
+  "newsletter-offer",
+  "checklist",
+  "work",
+  "about",
+  "journal",
+  "faq",
+  "contact"
+ ]
+}

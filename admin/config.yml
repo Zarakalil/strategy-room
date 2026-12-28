@@ -1,0 +1,7452 @@
+{
+ "backend": {
+  "name": "github",
+  "repo": "YOUR-GITHUB-NAME/strategy-room",
+  "branch": "main"
+ },
+ "media_folder": "images",
+ "public_folder": "/images",
+ "collections": [
+  {
+   "name": "articles",
+   "label": "Articles",
+   "label_singular": "Article",
+   "folder": "content/articles",
+   "create": true,
+   "slug": "{{slug}}",
+   "fields": [
+    {
+     "name": "title",
+     "label": "Title"
+    },
+    {
+     "name": "category",
+     "label": "Category"
+    },
+    {
+     "name": "date",
+     "label": "Date",
+     "widget": "datetime",
+     "format": "YYYY-MM-DD",
+     "time_format": false
+    },
+    {
+     "name": "body",
+     "label": "Article",
+     "widget": "markdown",
+     "required": false
+    }
+   ]
+  },
+  {
+   "name": "pages",
+   "label": "Page copy and images",
+   "files": [
+    {
+     "name": "header",
+     "label": "Header",
+     "file": "content/pages/header.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "The Strategy Room",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "About",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Selected work",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Journal",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Work with me ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "hello, creative people ✳",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Bring who you are",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "into form.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "I help people build an authentic, soul-led business that giv",
+       "widget": "text"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "Find your starting point",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Say hi",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Who you are informs what you create.",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "freedom",
+     "label": "Freedom",
+     "file": "content/pages/freedom.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "Build a life you don’t need to run away from.",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Maybe you work a 9 to 5, and you know there’s something you ",
+       "widget": "text"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Either way, the aim is the same: a business that gives you t",
+       "widget": "text"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "authentic.",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "soul-led.",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "never dry.",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "how",
+     "label": "How",
+     "file": "content/pages/how.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "How?",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "By building the business in three stages, each one doing a d",
+       "widget": "text"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Neutral income",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Build your audience, authentically",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Your audience: people who are engaged, who need what you kno",
+       "widget": "text"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Refined messaging",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Showing up with your knowledge",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Teaching what you know",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Active income",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "Your offerings and funnels",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "The things people pay you for, and the funnels that lead the",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "Webinars",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Masterclasses",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "One-to-one sessions",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "And more",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Passive income",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "So you don’t always have to be involved",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Offers that keep working when you’re not in the room.",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Ebooks",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Quizzes",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Courses",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Lead magnets",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "And more",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Not sure which stage you’re at?",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "Book a call",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "and we’ll work it out together.",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "sounds-like-you",
+     "label": "Sounds Like You",
+     "file": "content/pages/sounds-like-you.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "Where are you right now?",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Pick the one closest to you. Not sure?",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Book a call",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "and we’ll figure it out together.",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "“I have so many ideas I can’t pick one.”",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Get clear first",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "A consultation to get clear on what to offer and what to do ",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Business clarity →",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“I need to show up the way I want to.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "Show up your way",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "A brand identity for a business, for you personally, or for ",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "Brand identity →",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "“I want the whole thing done.”",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Get the full brand kit",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "Your brand identity, website and newsletter, designed togeth",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Core offering →",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "See all offerings →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "services",
+     "label": "Services",
+     "file": "content/pages/services.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "Ideas, given identity.",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "What it looks like when an idea gets a face.",
+       "widget": "string"
+      },
+      {
+       "name": "image003",
+       "required": false,
+       "label": "Image 003",
+       "widget": "image"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Brand strategy",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Know who you are and how you sound.",
+       "widget": "string"
+      },
+      {
+       "name": "image006",
+       "required": false,
+       "label": "Image 006",
+       "widget": "image"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Brand identity",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "A look that is unmistakably yours.",
+       "widget": "string"
+      },
+      {
+       "name": "image009",
+       "required": false,
+       "label": "Image 009",
+       "widget": "image"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "Website design",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "A home online that matches your brand.",
+       "widget": "string"
+      },
+      {
+       "name": "image012",
+       "required": false,
+       "label": "Image 012",
+       "widget": "image"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Newsletter & blog design",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Newsletters, blogs and the emails that go with them.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "more ways to work together",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Core offering: the full brand kit",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Your brand identity, then your website, newsletter kit and t",
+       "widget": "text"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Business clarity",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "A consultation on what to offer and where your business goes",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Product development",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "One product or offer, shaped, priced and ready to launch.",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Business expansion",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "Grow what you already have through partnerships, new offers,",
+       "widget": "text"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Ad management",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "Meta and Google ads, planned and run for you.",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Sales funnels, systems and automations",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "Onboarding forms, funnels and email sequences that run witho",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "Newsletter audit",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "A review of your publication, with a step-by-step plan to ma",
+       "widget": "text"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Business writing and copywriting",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Proposals, decks, website and email copy, reports and other ",
+       "widget": "text"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Email marketing design",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "Email templates and layouts in your brand, ready for newslet",
+       "widget": "text"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Social media asset design",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "Post templates and graphics in your brand, so your feed look",
+       "widget": "text"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "Lead magnet design",
+       "widget": "string"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "A free guide or checklist in your brand, made to grow your e",
+       "widget": "string"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "Launch support",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Help planning and launching your brand, website or newslette",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "Consultation call",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "A one-to-one call to talk through your brand, website or new",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "who",
+     "label": "Who",
+     "file": "content/pages/who.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "Who I work with.",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "People who want to build a business that gives them freedom.",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "People with a 9 to 5 and real knowledge",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "You know your field well, and you want to take that knowledg",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "People who know what they want to offer",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "You already have the idea, and building it out is where you ",
+       "widget": "text"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Creatives, writers and founders",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "You’re building something that has to feel like you, and you",
+       "widget": "text"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "How it works.",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "Four steps, no jargon, no mystery.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "Intro chat",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "A short call to talk through your idea, your business and wh",
+       "widget": "text"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Book a time",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Discovery",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "A deeper conversation about who you are, who you’re for and ",
+       "widget": "text"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Proposal",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "A written proposal with scope, price, deliverables and timel",
+       "widget": "text"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Build and handover",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "The work is made, refined with you and handed over, ready to",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "newsletter-offer",
+     "label": "Newsletter Offer",
+     "file": "content/pages/newsletter-offer.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "introductory rates",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Newsletter & blog design.",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Your newsletter, your blog and the emails that go with them,",
+       "widget": "text"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Newsletter audit",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "A review of your publication, with a step-by-step plan to ma",
+       "widget": "text"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Branding sprint",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "The core visuals for your newsletter, ready to use. Three ro",
+       "widget": "text"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Full newsletter build",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Every part of your publication and its emails, designed to m",
+       "widget": "text"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "From $850",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "See what’s included",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Anatomy of a newsletter.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "A real publication, The Dwelling Space, taken apart.",
+       "widget": "string"
+      },
+      {
+       "name": "image015",
+       "required": false,
+       "label": "Image 015",
+       "widget": "image"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "1. Header",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "2. Logo and favicon",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "3. Section navigation",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "4. Hero design",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "5. Section rows",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "6. Latest feed",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "7. Welcome page",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "8. Column headers",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Pick a part ↖",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "Every part of a publication either says who you are or says ",
+       "widget": "text"
+      }
+     ]
+    },
+    {
+     "name": "checklist",
+     "label": "Checklist",
+     "file": "content/pages/checklist.json",
+     "fields": [
+      {
+       "name": "image001",
+       "required": false,
+       "label": "Image 001",
+       "widget": "image"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "free checklist",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Does your newsletter look like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Plenty of newsletters look fine but don’t feel like the pers",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Leave this empty",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "First name",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Email",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Send me the checklist",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "work",
+     "label": "Work",
+     "file": "content/pages/work.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "Selected work.",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Four projects, one point of view.",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "The Dwelling Space · Substack branding",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "D’Aura · Visual identity",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Color Theory · Fashion magazine",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "The Strategy Room · Brand and website",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "about",
+     "label": "About",
+     "file": "content/pages/about.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "Liberation",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "for all.",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Hi, I’m Zara.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "I believe",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Everyone has a unique message to share and a unique offering",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "My vision",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "A world where people build authentic connections and relatio",
+       "widget": "text"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "What I do",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "I help people take their idea and make it a reality, buildin",
+       "widget": "text"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "Make room for your ideas",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "journal",
+     "label": "Journal",
+     "file": "content/pages/journal.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "Notes from the room.",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "faq",
+     "label": "Faq",
+     "file": "content/pages/faq.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "Good to know.",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "What is The Strategy Room?",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "The Strategy Room is a creative strategy and brand agency fo",
+       "widget": "text"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Who do you work with?",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Creatives, writers and founders who want a brand that reflec",
+       "widget": "text"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "How much does it cost?",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "The full brand kit is $1,500. Brand identity is $500 on its ",
+       "widget": "text"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "How long does a project take?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Most projects take between two weeks and one month, dependin",
+       "widget": "text"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "How does a project begin?",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "Book a call or send an enquiry and tell me about your idea. ",
+       "widget": "text"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "Do I need an existing brand?",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "No. We can start from scratch with brand strategy and brand ",
+       "widget": "text"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "What is the difference between brand strategy and brand iden",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "Brand strategy is the thinking: who you are, who you are for",
+       "widget": "text"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Do you design websites and blogs as well as newsletters?",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Yes. I design websites and blogs around your brand, and news",
+       "widget": "text"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Can I book newsletter design on its own?",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Yes. Newsletter design can be booked without brand identity,",
+       "widget": "text"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Do you design newsletter emails as well as the publication i",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Yes. I design the publication and the emails that go with it",
+       "widget": "text"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "What is a newsletter audit?",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "A newsletter audit is a review of your publication’s header,",
+       "widget": "text"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "How many revisions are included?",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "The Branding sprint includes three rounds of revisions. For ",
+       "widget": "text"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Can you work with me if I’m in a different country?",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "Yes. I work remotely with clients around the world, and call",
+       "widget": "text"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "What if I’m not sure which service I need?",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "Book a call. We’ll talk through where you are and choose the",
+       "widget": "text"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Is there something free to start with?",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Yes. The Newsletter Brand Checklist is a free guide with nin",
+       "widget": "text"
+      }
+     ]
+    },
+    {
+     "name": "contact",
+     "label": "Contact",
+     "file": "content/pages/contact.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "What are you dreaming up?",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Tell me what you’re building and where you’d like to go.",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Your details are used only to reply to your enquiry.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Or book a call with me ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Leave this empty",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Your name",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Email",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "I’m interested in",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Business clarity",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "Brand identity",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "The full brand kit",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "Product development",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Business expansion",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Business writing and copywriting",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "Sales funnels, systems and automations",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Brand strategy",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Website design",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Newsletter & blog design",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Something else",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "About your project",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Send enquiry",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "business-clarity",
+     "label": "Business Clarity",
+     "file": "content/pages/business-clarity.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Business clarity",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Know exactly what to do next in your business.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "A consultation for your ideas, your offers and your directio",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "“I keep going back and forth.”",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "You’ve thought about it for months and still haven’t moved.",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "We talk it through and help you decide.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "“Will a second business split my focus?”",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "You’re excited and worried at the same time.",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "We look at how it fits with what you already do.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "“I don’t know what comes next.”",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "You’re busy, but unsure you’re busy with the right things.",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "We agree your next steps and what can wait.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "People with a job and an idea, and business owners deciding ",
+       "widget": "text"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "What you leave with",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "A clear decision on what you want to offer",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "An understanding of how your ideas fit your business",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Your next steps",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "How it works",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "You tell us about your business and what you’re unsure of",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "We work through it together: your ideas, offers and business",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "You decide your direction and what to do first",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "Bring us the question you keep going back and forth on.",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "Book a call and tell us where you are.",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "All offerings",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "ad-management",
+     "label": "Ad Management",
+     "file": "content/pages/ad-management.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Ad management",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Get your business in front of the right people.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "We plan, run and improve your ads on Meta and Google.",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "$250 a month",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“I boost posts and hope.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "Money goes out and you can’t tell what came back.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We set a goal first and report against it.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“Ads Manager confuses me.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "You give up halfway through setting it up.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We set up and run the campaigns.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“I don’t have time to watch them.”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Ads keep running whether they work or not.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "We check them and make changes.",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Businesses with something to sell and a budget to promote it",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Your ad budget is paid separately to Meta or Google.",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "What you get",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "A plan for your ads",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "Ad copy and designs",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Campaign setup and management",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "Simple reports on results",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "How it works",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "We agree your goal and budget",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "We set up and launch your ads",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "We check results and improve them",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Ready to run your ads?",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Book a call and tell us where you are.",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "All offerings",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "core-offering",
+     "label": "Core Offering",
+     "file": "content/pages/core-offering.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Core offering: the full brand kit",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Your whole brand, designed together.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Your brand identity, website, newsletter and templates, made",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "“I don’t know what to sort out first.”",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Logo, website, newsletter, social pages: it piles up.",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "We do them in order, starting with your identity.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "“Nothing matches.”",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "Each piece was made at a different time, by a different hand",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "We design everything together.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "“I can’t manage five suppliers.”",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "You keep repeating your story to new people.",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "You explain it once, to us.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "People launching or relaunching who want the whole brand in ",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "What you get",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Brand identity: logo, colours, type and guidelines",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Your website, designed and built",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Your newsletter kit",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "Social media and email templates",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "How it works",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "We learn about your business",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "We design your identity",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "We build your website, newsletter and templates from it",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "Let’s build your brand.",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Book a call and tell us where you are.",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "All offerings",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "business-writing",
+     "label": "Business Writing",
+     "file": "content/pages/business-writing.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Business writing and copywriting",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Say it well, the first time you send it.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "The documents and copy your business runs on, written for yo",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“I need to send it and it isn’t written.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "A client is waiting for your proposal or rate card.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We write it for you.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“It doesn’t sound professional.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "You rewrite the same email five times.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We make it clear and confident.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“My deck says too much.”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "People miss the point.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "We cut it to what your reader needs.",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Founders and teams who need business documents and don’t hav",
+       "widget": "text"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "What you get",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Proposals and rate cards",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Business introduction decks",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "Website and email copy",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Reports and other business documents",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "How it works",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "You tell us what you need and who will read it",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "We write a draft",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "We refine it with your feedback",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Let’s get it written.",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Book a call and tell us where you are.",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "All offerings",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "sales-funnels",
+     "label": "Sales Funnels",
+     "file": "content/pages/sales-funnels.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Sales funnels, systems and automations",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Turn interest into sales without chasing people.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "We plan how people go from finding you to buying, then set u",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“People join, then go quiet.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "They sign up for your webinar or list and never buy.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We plan the emails that take them from interest to purchase.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“I don’t know which offer to show first.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Everything is pitched to everyone.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We arrange your offers into clear steps, using quizzes where",
+       "widget": "text"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“I do it all by hand.”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Leads get missed when you’re busy.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "We set up forms, sequences and automations to follow up for ",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Coaches, creators and businesses with an audience and someth",
+       "widget": "text"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "What you get",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "A funnel plan, such as webinar or quiz to email to sale",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "A clear structure for your offers",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "Onboarding forms",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Email sequences and automations",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "How it works",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "We look at what you sell and how people find you",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "We map the path to buying",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "We build it and test it",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Let’s build your funnel.",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Book a call and tell us where you are.",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "All offerings",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "offerings",
+     "label": "Offerings",
+     "file": "content/pages/offerings.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Make room for your ideas.",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Most people arrive with a head full of ideas and no clear sh",
+       "widget": "text"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Where are you right now?",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "I have so many ideas I can’t pick one.",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Business clarity",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "I struggle to explain what I do.",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Brand strategy",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "From $350",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "I need to show up the way I want to.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "Brand identity (business, personal or brand)",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "$500 on its own, $350 within the core offering",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "I want the whole thing done.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Core offering: the full brand kit (identity and assets)",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "I need a website.",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Website design",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "I want my newsletter to look like me.",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Newsletter & blog design",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "From $75",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "I’m building something new.",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Product development (add-on)",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "$500, one-time",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "I’m ready to grow.",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "Business expansion (add-on)",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Quoted per business",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "I need it written down.",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "Business writing and copywriting",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "I want more people to see my business.",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Ad management",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "$250 a month",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "I want it to run without me.",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Sales funnels, systems and automations",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "Core offering: the full brand kit",
+       "widget": "string"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "Your brand identity, website and newsletter, designed togeth",
+       "widget": "text"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "Brand identity: logo, colour, type and guidelines",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Your website, designed and built",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "Your newsletter kit",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "Social media and email templates",
+       "widget": "string"
+      },
+      {
+       "name": "text042",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text043",
+       "required": false,
+       "label": "The kit can be adjusted to what you want or don’t want. You ",
+       "widget": "text"
+      },
+      {
+       "name": "text044",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text045",
+       "required": false,
+       "label": "Brand identity",
+       "widget": "string"
+      },
+      {
+       "name": "text046",
+       "required": false,
+       "label": "$500 on its own, $350 within the core offering",
+       "widget": "string"
+      },
+      {
+       "name": "text047",
+       "required": false,
+       "label": "How your business looks. You get your logo, colours, fonts, ",
+       "widget": "text"
+      },
+      {
+       "name": "text048",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text049",
+       "required": false,
+       "label": "Brand strategy",
+       "widget": "string"
+      },
+      {
+       "name": "text050",
+       "required": false,
+       "label": "From $350",
+       "widget": "string"
+      },
+      {
+       "name": "text051",
+       "required": false,
+       "label": "For when you know what you sell but struggle to explain it. ",
+       "widget": "text"
+      },
+      {
+       "name": "text052",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text053",
+       "required": false,
+       "label": "Business clarity",
+       "widget": "string"
+      },
+      {
+       "name": "text054",
+       "required": false,
+       "label": "A consultation to work out what you want to offer, how your ",
+       "widget": "text"
+      },
+      {
+       "name": "text055",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text056",
+       "required": false,
+       "label": "Website design",
+       "widget": "string"
+      },
+      {
+       "name": "text057",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text058",
+       "required": false,
+       "label": "A website that shows what you do and how to hire or buy from",
+       "widget": "text"
+      },
+      {
+       "name": "text059",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text060",
+       "required": false,
+       "label": "Newsletter & blog design",
+       "widget": "string"
+      },
+      {
+       "name": "text061",
+       "required": false,
+       "label": "From $75",
+       "widget": "string"
+      },
+      {
+       "name": "text062",
+       "required": false,
+       "label": "Your newsletter, blog and emails, designed to match your bra",
+       "widget": "string"
+      },
+      {
+       "name": "text063",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text064",
+       "required": false,
+       "label": "Business writing and copywriting",
+       "widget": "string"
+      },
+      {
+       "name": "text065",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text066",
+       "required": false,
+       "label": "We write the documents a business runs on:",
+       "widget": "string"
+      },
+      {
+       "name": "text067",
+       "required": false,
+       "label": "Proposals",
+       "widget": "string"
+      },
+      {
+       "name": "text068",
+       "required": false,
+       "label": "Rate cards",
+       "widget": "string"
+      },
+      {
+       "name": "text069",
+       "required": false,
+       "label": "Business introduction decks",
+       "widget": "string"
+      },
+      {
+       "name": "text070",
+       "required": false,
+       "label": "Email marketing",
+       "widget": "string"
+      },
+      {
+       "name": "text071",
+       "required": false,
+       "label": "Blogs and insights",
+       "widget": "string"
+      },
+      {
+       "name": "text072",
+       "required": false,
+       "label": "Whitepapers and reports",
+       "widget": "string"
+      },
+      {
+       "name": "text073",
+       "required": false,
+       "label": "Internal business guidelines and brand books",
+       "widget": "string"
+      },
+      {
+       "name": "text074",
+       "required": false,
+       "label": "Policies and terms of use",
+       "widget": "string"
+      },
+      {
+       "name": "text075",
+       "required": false,
+       "label": "Other business documents on request",
+       "widget": "string"
+      },
+      {
+       "name": "text076",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text077",
+       "required": false,
+       "label": "Ad management",
+       "widget": "string"
+      },
+      {
+       "name": "text078",
+       "required": false,
+       "label": "$250 a month",
+       "widget": "string"
+      },
+      {
+       "name": "text079",
+       "required": false,
+       "label": "Meta and Google ads, planned, run and improved for you.",
+       "widget": "string"
+      },
+      {
+       "name": "text080",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text081",
+       "required": false,
+       "label": "Sales funnels, systems and automations",
+       "widget": "string"
+      },
+      {
+       "name": "text082",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text083",
+       "required": false,
+       "label": "We also build the systems behind the business, so things hap",
+       "widget": "text"
+      },
+      {
+       "name": "text084",
+       "required": false,
+       "label": "Onboarding forms",
+       "widget": "string"
+      },
+      {
+       "name": "text085",
+       "required": false,
+       "label": "Full funnels",
+       "widget": "string"
+      },
+      {
+       "name": "text086",
+       "required": false,
+       "label": "Subscriber-to-email sequences",
+       "widget": "string"
+      },
+      {
+       "name": "text087",
+       "required": false,
+       "label": "Automation",
+       "widget": "string"
+      },
+      {
+       "name": "text088",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text089",
+       "required": false,
+       "label": "Add-ons",
+       "widget": "string"
+      },
+      {
+       "name": "text090",
+       "required": false,
+       "label": "Product development",
+       "widget": "string"
+      },
+      {
+       "name": "text091",
+       "required": false,
+       "label": "$500, one-time",
+       "widget": "string"
+      },
+      {
+       "name": "text092",
+       "required": false,
+       "label": "Turn an idea into a product or service people can buy, with ",
+       "widget": "text"
+      },
+      {
+       "name": "text093",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text094",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text095",
+       "required": false,
+       "label": "Business expansion",
+       "widget": "string"
+      },
+      {
+       "name": "text096",
+       "required": false,
+       "label": "Quoted per business",
+       "widget": "string"
+      },
+      {
+       "name": "text097",
+       "required": false,
+       "label": "Grow your business through partnerships, new offers, package",
+       "widget": "text"
+      },
+      {
+       "name": "text098",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text099",
+       "required": false,
+       "label": "See details →",
+       "widget": "string"
+      },
+      {
+       "name": "text100",
+       "required": false,
+       "label": "All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text101",
+       "required": false,
+       "label": "Next: Product development →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "product-development",
+     "label": "Product Development",
+     "file": "content/pages/product-development.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Product development",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Turn your idea into something you can sell.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "We help you decide what to make, what to charge and how to l",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "$500, one-time",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“It’s still only in my head.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "You know it could work, but it never gets finished.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We turn it into a written plan.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“I don’t know what to charge.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "You’re afraid of asking too much or too little.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We set a price around what’s in the offer.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“What if nobody buys?”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "So you keep polishing and never launch.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "We plan how to test it and launch it.",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Anyone with a skill or idea they want to sell.",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "What you get",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "A written product plan",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "A clear offer and price",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "A launch checklist",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "How it works",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "We talk through your idea",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "We decide what’s in it, who it’s for and the price",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "We plan your launch",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "Ready to start selling?",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Book a call and tell us where you are.",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Next: Business expansion →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "business-expansion",
+     "label": "Business Expansion",
+     "file": "content/pages/business-expansion.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Business expansion",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Grow the business you already have.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "We find new ways for you to earn and reach customers, then p",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Quoted per business",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“Sales have stalled.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "You’re working hard and the numbers stay the same.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We look at what sells and where it can go next.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“I rely on the same customers.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "One quiet month worries you.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We find new places and partners to sell through.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“I have nothing new to offer.”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Buyers have seen it all.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "We plan new products, packages or boxes.",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Businesses that are already selling and ready to grow.",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "What your plan can include",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Partnerships",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "New products or services",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "Packages and boxes",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Events and pop-ups",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "Design and social media",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Add these if you need them.",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "Single flyer",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "Five flyers",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "Business card",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Full set of print designs",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "One social media template",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Full set of social media templates",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "Social media management",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "$400 a month",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "Ready to grow?",
+       "widget": "string"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "Book a call and tell us where you are.",
+       "widget": "string"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "All offerings",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "Next: Product development →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "brand-strategy",
+     "label": "Brand Strategy",
+     "file": "content/pages/brand-strategy.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All services",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Brand strategy",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Know what your brand stands for before you design it.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Clarity before creation. For founders and creatives starting",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "From $350",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“I can’t explain what I do.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "You ramble when someone asks, then wish you’d said it differ",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We put it into a few clear sentences you can use anywhere.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“I post, but nothing connects.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Every week you start again, guessing what to say.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We set your main messages, so you know what to talk about.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“I sound like everyone else.”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "People can’t see why they should pick you.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "We find what is different about you and build around it.",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Founders, creators and professionals who know what they sell",
+       "widget": "text"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Strategy at work.",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "The thinking behind real brands: who they are for, how they ",
+       "widget": "text"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Brand strategy",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "The Strategy Room",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Who it’s for, what it offers and how it speaks.",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Content strategy",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "Color Theory",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "An editorial calendar built on columns and pillars, so every",
+       "widget": "text"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Direction and moodboard",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "D’Aura",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "The brand in brief, with a moodboard that sets the feeling b",
+       "widget": "text"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Positioning and direction",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "The Dwelling Space",
+       "widget": "string"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "Three creative directions for one idea, shown side by side b",
+       "widget": "text"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "What you get.",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Starting at",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "Best for new brands, rebrands and transitions.",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "How it works",
+       "widget": "string"
+      },
+      {
+       "name": "text042",
+       "required": false,
+       "label": "We start with a call, then I work through your positioning, ",
+       "widget": "text"
+      },
+      {
+       "name": "text043",
+       "required": false,
+       "label": "What’s included",
+       "widget": "string"
+      },
+      {
+       "name": "text044",
+       "required": false,
+       "label": "Brand discovery session",
+       "widget": "string"
+      },
+      {
+       "name": "text045",
+       "required": false,
+       "label": "Audience definition",
+       "widget": "string"
+      },
+      {
+       "name": "text046",
+       "required": false,
+       "label": "Competitive positioning",
+       "widget": "string"
+      },
+      {
+       "name": "text047",
+       "required": false,
+       "label": "Brand philosophy and purpose",
+       "widget": "string"
+      },
+      {
+       "name": "text048",
+       "required": false,
+       "label": "Messaging and tone of voice",
+       "widget": "string"
+      },
+      {
+       "name": "text049",
+       "required": false,
+       "label": "Offer architecture",
+       "widget": "string"
+      },
+      {
+       "name": "text050",
+       "required": false,
+       "label": "A brand strategy document you can return to",
+       "widget": "string"
+      },
+      {
+       "name": "text051",
+       "required": false,
+       "label": "Add-ons",
+       "widget": "string"
+      },
+      {
+       "name": "text052",
+       "required": false,
+       "label": "Available alongside any project.",
+       "widget": "string"
+      },
+      {
+       "name": "text053",
+       "required": false,
+       "label": "Copywriting & messaging",
+       "widget": "string"
+      },
+      {
+       "name": "text054",
+       "required": false,
+       "label": "Social media asset design",
+       "widget": "string"
+      },
+      {
+       "name": "text055",
+       "required": false,
+       "label": "Email marketing design",
+       "widget": "string"
+      },
+      {
+       "name": "text056",
+       "required": false,
+       "label": "Lead magnet design",
+       "widget": "string"
+      },
+      {
+       "name": "text057",
+       "required": false,
+       "label": "Launch support",
+       "widget": "string"
+      },
+      {
+       "name": "text058",
+       "required": false,
+       "label": "Consultation call",
+       "widget": "string"
+      },
+      {
+       "name": "text059",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text060",
+       "required": false,
+       "label": "Let’s get clear on your brand.",
+       "widget": "string"
+      },
+      {
+       "name": "text061",
+       "required": false,
+       "label": "Book a call and tell me where you are. I’ll tell you honestl",
+       "widget": "text"
+      },
+      {
+       "name": "text062",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text063",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text064",
+       "required": false,
+       "label": "All services",
+       "widget": "string"
+      },
+      {
+       "name": "text065",
+       "required": false,
+       "label": "Next: Brand identity →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "brand-identity",
+     "label": "Brand Identity",
+     "file": "content/pages/brand-identity.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All services",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Brand identity",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Look like the business you’re building.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Give your brand a visual language that reflects who you are.",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "$500, or $350 in the full brand kit",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“My page doesn’t look ready.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "You hold back from sharing it.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We design a look you’re happy to show.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“Every post looks different.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "People don’t recognise your work when they see it.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We give you set colours, fonts and graphics to use every tim",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“Design takes me all day.”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "You keep moving things around and still dislike it.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "You get a guide that settles the decisions for you.",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "New businesses, personal brands and existing brands that hav",
+       "widget": "text"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Identity at work.",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Logos, colour, type and the guidelines that keep it all cons",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Brand identity",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "The Strategy Room",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Plum, lilac and blue, with a serif that has personality.",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Full identity",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "D’Aura",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "A logo in four colourways, with colour, typography and full ",
+       "widget": "text"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Mark and wordmark",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "The Dwelling Space",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "A mark, a repeating wordmark and a set of icons for every ro",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Wordmark and feed",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "Color Theory",
+       "widget": "string"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "A wordmark and a feed system for an Instagram publication.",
+       "widget": "string"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "What you get.",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Pricing",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "On its own. $350 within the",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "core offering",
+       "widget": "string"
+      },
+      {
+       "name": "text042",
+       "required": false,
+       "label": ". For any business, creator or platform.",
+       "widget": "string"
+      },
+      {
+       "name": "text043",
+       "required": false,
+       "label": "On its own or with your website and newsletter",
+       "widget": "string"
+      },
+      {
+       "name": "text044",
+       "required": false,
+       "label": "Buy brand identity by itself for $500 and you get your logo,",
+       "widget": "text"
+      },
+      {
+       "name": "text045",
+       "required": false,
+       "label": "What’s included",
+       "widget": "string"
+      },
+      {
+       "name": "text046",
+       "required": false,
+       "label": "Creative direction and moodboards",
+       "widget": "string"
+      },
+      {
+       "name": "text047",
+       "required": false,
+       "label": "Logo and submark",
+       "widget": "string"
+      },
+      {
+       "name": "text048",
+       "required": false,
+       "label": "Colour palette",
+       "widget": "string"
+      },
+      {
+       "name": "text049",
+       "required": false,
+       "label": "Typography",
+       "widget": "string"
+      },
+      {
+       "name": "text050",
+       "required": false,
+       "label": "Graphic elements and patterns",
+       "widget": "string"
+      },
+      {
+       "name": "text051",
+       "required": false,
+       "label": "Social media branding",
+       "widget": "string"
+      },
+      {
+       "name": "text052",
+       "required": false,
+       "label": "Brand guidelines",
+       "widget": "string"
+      },
+      {
+       "name": "text053",
+       "required": false,
+       "label": "Add-ons",
+       "widget": "string"
+      },
+      {
+       "name": "text054",
+       "required": false,
+       "label": "Available alongside any project.",
+       "widget": "string"
+      },
+      {
+       "name": "text055",
+       "required": false,
+       "label": "Copywriting & messaging",
+       "widget": "string"
+      },
+      {
+       "name": "text056",
+       "required": false,
+       "label": "Social media asset design",
+       "widget": "string"
+      },
+      {
+       "name": "text057",
+       "required": false,
+       "label": "Email marketing design",
+       "widget": "string"
+      },
+      {
+       "name": "text058",
+       "required": false,
+       "label": "Lead magnet design",
+       "widget": "string"
+      },
+      {
+       "name": "text059",
+       "required": false,
+       "label": "Launch support",
+       "widget": "string"
+      },
+      {
+       "name": "text060",
+       "required": false,
+       "label": "Consultation call",
+       "widget": "string"
+      },
+      {
+       "name": "text061",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text062",
+       "required": false,
+       "label": "Let’s give your idea a face.",
+       "widget": "string"
+      },
+      {
+       "name": "text063",
+       "required": false,
+       "label": "Book a call and we’ll work out whether identity on its own o",
+       "widget": "text"
+      },
+      {
+       "name": "text064",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text065",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text066",
+       "required": false,
+       "label": "All services",
+       "widget": "string"
+      },
+      {
+       "name": "text067",
+       "required": false,
+       "label": "Next: Website design →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "website-design",
+     "label": "Website Design",
+     "file": "content/pages/website-design.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All services",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Website design",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "A website that tells people what you do and how to hire you.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "A website designed around your brand, so people understand w",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“People keep asking what I offer.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "You type the same answers again and again.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We lay out your services and prices where people can find th",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“My links are everywhere.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Interested people get lost before they reach you.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We bring everything into one place with a clear next step.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“My website is out of date.”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "You avoid sending people to it.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "We rebuild it around the work you do now.",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Service providers, creators and small businesses that need o",
+       "widget": "text"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Websites at work.",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Homepages and landing pages designed around the brand.",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Website",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "The Strategy Room",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "A home page, offerings and a sales page for each service.",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Homepage",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "The Dwelling Space",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "A homepage with a repeating wordmark banner, section pills a",
+       "widget": "text"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Landing page",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "D’Aura",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "A landing page built around the line “Start with an understa",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Blog and newsletter",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "D’Aura",
+       "widget": "string"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "A blog page and event newsletter in the same brand.",
+       "widget": "string"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "What you get.",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Pricing",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "Quoted per project",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "Based on the number of pages and the features you need.",
+       "widget": "string"
+      },
+      {
+       "name": "text042",
+       "required": false,
+       "label": "How it works",
+       "widget": "string"
+      },
+      {
+       "name": "text043",
+       "required": false,
+       "label": "Every project starts with a call, followed by a proposal tha",
+       "widget": "text"
+      },
+      {
+       "name": "text044",
+       "required": false,
+       "label": "What’s included",
+       "widget": "string"
+      },
+      {
+       "name": "text045",
+       "required": false,
+       "label": "Site structure and page plan",
+       "widget": "string"
+      },
+      {
+       "name": "text046",
+       "required": false,
+       "label": "Custom page design in your brand",
+       "widget": "string"
+      },
+      {
+       "name": "text047",
+       "required": false,
+       "label": "Layouts that work on phones and desktops",
+       "widget": "string"
+      },
+      {
+       "name": "text048",
+       "required": false,
+       "label": "An enquiry form or booking link",
+       "widget": "string"
+      },
+      {
+       "name": "text049",
+       "required": false,
+       "label": "Guidance on where your copy goes",
+       "widget": "string"
+      },
+      {
+       "name": "text050",
+       "required": false,
+       "label": "Launch support",
+       "widget": "string"
+      },
+      {
+       "name": "text051",
+       "required": false,
+       "label": "Start with the brand",
+       "widget": "string"
+      },
+      {
+       "name": "text052",
+       "required": false,
+       "label": "If you don’t have a brand identity yet, design it first or t",
+       "widget": "text"
+      },
+      {
+       "name": "text053",
+       "required": false,
+       "label": "Brand identity",
+       "widget": "string"
+      },
+      {
+       "name": "text054",
+       "required": false,
+       "label": "Add-ons",
+       "widget": "string"
+      },
+      {
+       "name": "text055",
+       "required": false,
+       "label": "Available alongside any project.",
+       "widget": "string"
+      },
+      {
+       "name": "text056",
+       "required": false,
+       "label": "Copywriting & messaging",
+       "widget": "string"
+      },
+      {
+       "name": "text057",
+       "required": false,
+       "label": "Social media asset design",
+       "widget": "string"
+      },
+      {
+       "name": "text058",
+       "required": false,
+       "label": "Email marketing design",
+       "widget": "string"
+      },
+      {
+       "name": "text059",
+       "required": false,
+       "label": "Lead magnet design",
+       "widget": "string"
+      },
+      {
+       "name": "text060",
+       "required": false,
+       "label": "Launch support",
+       "widget": "string"
+      },
+      {
+       "name": "text061",
+       "required": false,
+       "label": "Consultation call",
+       "widget": "string"
+      },
+      {
+       "name": "text062",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text063",
+       "required": false,
+       "label": "Let’s build your home online.",
+       "widget": "string"
+      },
+      {
+       "name": "text064",
+       "required": false,
+       "label": "Book a call and tell me what the site needs to do. I’ll send",
+       "widget": "text"
+      },
+      {
+       "name": "text065",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text066",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text067",
+       "required": false,
+       "label": "All services",
+       "widget": "string"
+      },
+      {
+       "name": "text068",
+       "required": false,
+       "label": "Next: Newsletter & blog design →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "substack-email-design",
+     "label": "Substack Email Design",
+     "file": "content/pages/substack-email-design.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All services",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "Newsletter & blog design",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "A newsletter people recognise as yours.",
+       "widget": "string"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Your newsletter, your blog and the emails that go with them,",
+       "widget": "text"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "From $75",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Does this sound like you?",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "“My publication looks like the default.”",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "Your writing has care in it, but the page doesn’t show it.",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "We design your banner, layout and headers to match you.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "“Readers can’t tell my sections apart.”",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "Good pieces get missed.",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "We give each section its own header.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "“Formatting slows me down.”",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "You spend writing time fixing layout.",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "We make templates you can reuse.",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Who it’s for",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Writers, creators and businesses with a newsletter or blog.",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "Newsletters at work.",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Headers, welcome cards and layouts that make a publication f",
+       "widget": "text"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Column headers",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "The Dwelling Space",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Column headers for each section, so a long archive feels lik",
+       "widget": "text"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Welcome cards",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "The Dwelling Space",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "Welcome and goodbye cards that greet every reader the same w",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Blog and email",
+       "widget": "string"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "D’Aura",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "A blog page and event newsletter in the brand’s colours.",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "View the project →",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Anatomy of a newsletter",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "Header",
+       "widget": "string"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "Your publication’s name and look, so readers know it’s you.",
+       "widget": "string"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "Section header",
+       "widget": "string"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "Shows which column or series they’re reading.",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Post layout",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "Title, image and text arranged so it’s easy to read.",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "Sign-off",
+       "widget": "string"
+      },
+      {
+       "name": "text042",
+       "required": false,
+       "label": "A closing line in your voice.",
+       "widget": "string"
+      },
+      {
+       "name": "text043",
+       "required": false,
+       "label": "End card",
+       "widget": "string"
+      },
+      {
+       "name": "text044",
+       "required": false,
+       "label": "The last thing readers see, and a reason to come back.",
+       "widget": "string"
+      },
+      {
+       "name": "text045",
+       "required": false,
+       "label": "What you get.",
+       "widget": "string"
+      },
+      {
+       "name": "text046",
+       "required": false,
+       "label": "Newsletter audit",
+       "widget": "string"
+      },
+      {
+       "name": "text047",
+       "required": false,
+       "label": "You have a brand, but your newsletter doesn’t look like it y",
+       "widget": "text"
+      },
+      {
+       "name": "text048",
+       "required": false,
+       "label": "Branding sprint",
+       "widget": "string"
+      },
+      {
+       "name": "text049",
+       "required": false,
+       "label": "The core visuals for your newsletter, ready to use.",
+       "widget": "string"
+      },
+      {
+       "name": "text050",
+       "required": false,
+       "label": "Masthead, icon, colour and type",
+       "widget": "string"
+      },
+      {
+       "name": "text051",
+       "required": false,
+       "label": "Welcome page design",
+       "widget": "string"
+      },
+      {
+       "name": "text052",
+       "required": false,
+       "label": "Email header",
+       "widget": "string"
+      },
+      {
+       "name": "text053",
+       "required": false,
+       "label": "Three post cover templates",
+       "widget": "string"
+      },
+      {
+       "name": "text054",
+       "required": false,
+       "label": "Mini style guide",
+       "widget": "string"
+      },
+      {
+       "name": "text055",
+       "required": false,
+       "label": "Three rounds of revisions",
+       "widget": "string"
+      },
+      {
+       "name": "text056",
+       "required": false,
+       "label": "Full newsletter build",
+       "widget": "string"
+      },
+      {
+       "name": "text057",
+       "required": false,
+       "label": "From $850",
+       "widget": "string"
+      },
+      {
+       "name": "text058",
+       "required": false,
+       "label": "Every part of your publication designed to match your brand.",
+       "widget": "string"
+      },
+      {
+       "name": "text059",
+       "required": false,
+       "label": "Header banner and wordmark",
+       "widget": "string"
+      },
+      {
+       "name": "text060",
+       "required": false,
+       "label": "Logo and favicon",
+       "widget": "string"
+      },
+      {
+       "name": "text061",
+       "required": false,
+       "label": "Hero design and newsletter layout",
+       "widget": "string"
+      },
+      {
+       "name": "text062",
+       "required": false,
+       "label": "Blog layout and post templates",
+       "widget": "string"
+      },
+      {
+       "name": "text063",
+       "required": false,
+       "label": "Welcome page",
+       "widget": "string"
+      },
+      {
+       "name": "text064",
+       "required": false,
+       "label": "Column headers for each section",
+       "widget": "string"
+      },
+      {
+       "name": "text065",
+       "required": false,
+       "label": "Email header and newsletter email template",
+       "widget": "string"
+      },
+      {
+       "name": "text066",
+       "required": false,
+       "label": "Post cover templates",
+       "widget": "string"
+      },
+      {
+       "name": "text067",
+       "required": false,
+       "label": "Sign-off and end cards",
+       "widget": "string"
+      },
+      {
+       "name": "text068",
+       "required": false,
+       "label": "Creative partnership",
+       "widget": "string"
+      },
+      {
+       "name": "text069",
+       "required": false,
+       "label": "Custom",
+       "widget": "string"
+      },
+      {
+       "name": "text070",
+       "required": false,
+       "label": "Ongoing design support for established publications.",
+       "widget": "string"
+      },
+      {
+       "name": "text071",
+       "required": false,
+       "label": "Need the brand first?",
+       "widget": "string"
+      },
+      {
+       "name": "text072",
+       "required": false,
+       "label": "Newsletter design works best when your brand already exists.",
+       "widget": "text"
+      },
+      {
+       "name": "text073",
+       "required": false,
+       "label": "Brand identity",
+       "widget": "string"
+      },
+      {
+       "name": "text074",
+       "required": false,
+       "label": "Add-ons",
+       "widget": "string"
+      },
+      {
+       "name": "text075",
+       "required": false,
+       "label": "Available alongside any project.",
+       "widget": "string"
+      },
+      {
+       "name": "text076",
+       "required": false,
+       "label": "Copywriting & messaging",
+       "widget": "string"
+      },
+      {
+       "name": "text077",
+       "required": false,
+       "label": "Social media asset design",
+       "widget": "string"
+      },
+      {
+       "name": "text078",
+       "required": false,
+       "label": "Email marketing design",
+       "widget": "string"
+      },
+      {
+       "name": "text079",
+       "required": false,
+       "label": "Lead magnet design",
+       "widget": "string"
+      },
+      {
+       "name": "text080",
+       "required": false,
+       "label": "Launch support",
+       "widget": "string"
+      },
+      {
+       "name": "text081",
+       "required": false,
+       "label": "Consultation call",
+       "widget": "string"
+      },
+      {
+       "name": "text082",
+       "required": false,
+       "label": "ready when you are",
+       "widget": "string"
+      },
+      {
+       "name": "text083",
+       "required": false,
+       "label": "Let’s make your newsletter look like you.",
+       "widget": "string"
+      },
+      {
+       "name": "text084",
+       "required": false,
+       "label": "Book a call and tell me where your publication is now. We’ll",
+       "widget": "text"
+      },
+      {
+       "name": "text085",
+       "required": false,
+       "label": "Book a call ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text086",
+       "required": false,
+       "label": "Send an enquiry",
+       "widget": "string"
+      },
+      {
+       "name": "text087",
+       "required": false,
+       "label": "All services",
+       "widget": "string"
+      },
+      {
+       "name": "text088",
+       "required": false,
+       "label": "Next: Brand strategy →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "strategy-room",
+     "label": "Strategy Room",
+     "file": "content/pages/strategy-room.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All work",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "The Strategy Room",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Bring who you are into form. A creative strategy and brand a",
+       "widget": "text"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Type",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Strategy, identity and website",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "For",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "People with a job, an idea or a brand",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Designed by",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Zara",
+       "widget": "string"
+      },
+      {
+       "name": "image010",
+       "required": false,
+       "label": "Image 010",
+       "widget": "image"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "The home page.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "The brand in brief",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "The Strategy Room helps people build an authentic, soul-led ",
+       "widget": "text"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Colours",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "Plum",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "#643a65",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Lilac",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "#c4a8e0",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Night",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "#1a0a2e",
+       "widget": "string"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Blush",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "#efe7f8",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "Blue",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "#2435e8",
+       "widget": "string"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "Type",
+       "widget": "string"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Shrikhand for headlines",
+       "widget": "string"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "DM Sans for body text",
+       "widget": "string"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "Caveat for handwritten notes",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "← Color Theory",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Next: The Dwelling Space →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "dwelling-space",
+     "label": "Dwelling Space",
+     "file": "content/pages/dwelling-space.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All work",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "The Dwelling Space",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "A Substack for spirituality, magick, ritual and the life in ",
+       "widget": "text"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Type",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Substack branding and design",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Project",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "My own publication",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Live at",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "thedwellingspace.substack.com",
+       "widget": "string"
+      },
+      {
+       "name": "image010",
+       "required": false,
+       "label": "Image 010",
+       "widget": "image"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "The live homepage: repeating wordmark banner, section pills ",
+       "widget": "text"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "The idea",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "The publication began as personal writing and grew into some",
+       "widget": "text"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Welcome home. Come dwell in the house of God.",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "Positioning",
+       "widget": "string"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "A dwelling for the awakening: magick, remedies, rituals, and",
+       "widget": "text"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Through-line",
+       "widget": "string"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Awakening is something you practice where you live: in your ",
+       "widget": "text"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Voice",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "A warm, direct guide who teaches by sharing what she has liv",
+       "widget": "text"
+      },
+      {
+       "name": "text021",
+       "required": false,
+       "label": "Address",
+       "widget": "string"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "Always one reader, a Traveler, spoken to directly.",
+       "widget": "string"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "The mark",
+       "widget": "string"
+      },
+      {
+       "name": "image024",
+       "required": false,
+       "label": "Image 024",
+       "widget": "image"
+      },
+      {
+       "name": "image025",
+       "required": false,
+       "label": "Image 025",
+       "widget": "image"
+      },
+      {
+       "name": "image026",
+       "required": false,
+       "label": "Image 026",
+       "widget": "image"
+      },
+      {
+       "name": "text027",
+       "required": false,
+       "label": "An arched window is the threshold. The four-point star is th",
+       "widget": "text"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "The wordmark",
+       "widget": "string"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "A repeating wordmark with a solid centre line and two faded ",
+       "widget": "text"
+      },
+      {
+       "name": "image030",
+       "required": false,
+       "label": "Image 030",
+       "widget": "image"
+      },
+      {
+       "name": "image031",
+       "required": false,
+       "label": "Image 031",
+       "widget": "image"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Three ways in",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "The banner is the first thing a Traveler sees, so I explored",
+       "widget": "text"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Option 1",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "Option 2",
+       "widget": "string"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "Option 3",
+       "widget": "string"
+      },
+      {
+       "name": "image037",
+       "required": false,
+       "label": "Image 037",
+       "widget": "image"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "The Nave: The threshold as church",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Chosen",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "The arches converge on a lit window, so the eye walks down t",
+       "widget": "text"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "Trade-off: the most solemn of the three, which suits the hou",
+       "widget": "text"
+      },
+      {
+       "name": "image042",
+       "required": false,
+       "label": "Image 042",
+       "widget": "image"
+      },
+      {
+       "name": "text043",
+       "required": false,
+       "label": "The Pointed Arch: Quiet and airy",
+       "widget": "string"
+      },
+      {
+       "name": "text044",
+       "required": false,
+       "label": "Plain white walls with the logo in plum, set where a sign mi",
+       "widget": "text"
+      },
+      {
+       "name": "text045",
+       "required": false,
+       "label": "Trade-off: the sacred note is gentle, and it could belong to",
+       "widget": "text"
+      },
+      {
+       "name": "image046",
+       "required": false,
+       "label": "Image 046",
+       "widget": "image"
+      },
+      {
+       "name": "text047",
+       "required": false,
+       "label": "The Doorway: Home before temple",
+       "widget": "string"
+      },
+      {
+       "name": "text048",
+       "required": false,
+       "label": "Arches within arches end at a wooden door. It reads as welco",
+       "widget": "text"
+      },
+      {
+       "name": "text049",
+       "required": false,
+       "label": "Trade-off: the warm earth tones sit outside plum and lilac, ",
+       "widget": "text"
+      },
+      {
+       "name": "text050",
+       "required": false,
+       "label": "Tagline on the banners: Come in. Slow down. Reconnect.",
+       "widget": "string"
+      },
+      {
+       "name": "text051",
+       "required": false,
+       "label": "The rooms",
+       "widget": "string"
+      },
+      {
+       "name": "text052",
+       "required": false,
+       "label": "Each section is a room of the house, with its own arched ico",
+       "widget": "text"
+      },
+      {
+       "name": "image053",
+       "required": false,
+       "label": "Image 053",
+       "widget": "image"
+      },
+      {
+       "name": "text054",
+       "required": false,
+       "label": "The Study",
+       "widget": "string"
+      },
+      {
+       "name": "text055",
+       "required": false,
+       "label": "Religious Studies & Deconstruction",
+       "widget": "string"
+      },
+      {
+       "name": "image056",
+       "required": false,
+       "label": "Image 056",
+       "widget": "image"
+      },
+      {
+       "name": "text057",
+       "required": false,
+       "label": "The Kitchen Apothecary",
+       "widget": "string"
+      },
+      {
+       "name": "text058",
+       "required": false,
+       "label": "Wellness",
+       "widget": "string"
+      },
+      {
+       "name": "image059",
+       "required": false,
+       "label": "Image 059",
+       "widget": "image"
+      },
+      {
+       "name": "text060",
+       "required": false,
+       "label": "The Altar Room",
+       "widget": "string"
+      },
+      {
+       "name": "text061",
+       "required": false,
+       "label": "Magick & Spirituality",
+       "widget": "string"
+      },
+      {
+       "name": "image062",
+       "required": false,
+       "label": "Image 062",
+       "widget": "image"
+      },
+      {
+       "name": "text063",
+       "required": false,
+       "label": "The Hearth",
+       "widget": "string"
+      },
+      {
+       "name": "text064",
+       "required": false,
+       "label": "Life",
+       "widget": "string"
+      },
+      {
+       "name": "image065",
+       "required": false,
+       "label": "Image 065",
+       "widget": "image"
+      },
+      {
+       "name": "text066",
+       "required": false,
+       "label": "The Bathhouse",
+       "widget": "string"
+      },
+      {
+       "name": "text067",
+       "required": false,
+       "label": "Body & Ritual",
+       "widget": "string"
+      },
+      {
+       "name": "image068",
+       "required": false,
+       "label": "Image 068",
+       "widget": "image"
+      },
+      {
+       "name": "text069",
+       "required": false,
+       "label": "The Dressing Room",
+       "widget": "string"
+      },
+      {
+       "name": "text070",
+       "required": false,
+       "label": "Style",
+       "widget": "string"
+      },
+      {
+       "name": "image071",
+       "required": false,
+       "label": "Image 071",
+       "widget": "image"
+      },
+      {
+       "name": "text072",
+       "required": false,
+       "label": "Series",
+       "widget": "string"
+      },
+      {
+       "name": "text073",
+       "required": false,
+       "label": "Multi-part journeys",
+       "widget": "string"
+      },
+      {
+       "name": "text074",
+       "required": false,
+       "label": "Room headers",
+       "widget": "string"
+      },
+      {
+       "name": "text075",
+       "required": false,
+       "label": "Every room opens its posts with a framed header in one of th",
+       "widget": "text"
+      },
+      {
+       "name": "image076",
+       "required": false,
+       "label": "Image 076",
+       "widget": "image"
+      },
+      {
+       "name": "image077",
+       "required": false,
+       "label": "Image 077",
+       "widget": "image"
+      },
+      {
+       "name": "image078",
+       "required": false,
+       "label": "Image 078",
+       "widget": "image"
+      },
+      {
+       "name": "image079",
+       "required": false,
+       "label": "Image 079",
+       "widget": "image"
+      },
+      {
+       "name": "text080",
+       "required": false,
+       "label": "Title banners",
+       "widget": "string"
+      },
+      {
+       "name": "text081",
+       "required": false,
+       "label": "For the publication itself there are two kinds. Title fields",
+       "widget": "text"
+      },
+      {
+       "name": "image082",
+       "required": false,
+       "label": "Image 082",
+       "widget": "image"
+      },
+      {
+       "name": "image083",
+       "required": false,
+       "label": "Image 083",
+       "widget": "image"
+      },
+      {
+       "name": "image084",
+       "required": false,
+       "label": "Image 084",
+       "widget": "image"
+      },
+      {
+       "name": "image085",
+       "required": false,
+       "label": "Image 085",
+       "widget": "image"
+      },
+      {
+       "name": "image086",
+       "required": false,
+       "label": "Image 086",
+       "widget": "image"
+      },
+      {
+       "name": "text087",
+       "required": false,
+       "label": "Sign-offs",
+       "widget": "string"
+      },
+      {
+       "name": "text088",
+       "required": false,
+       "label": "Each room closes with its own handwritten invitation, signed",
+       "widget": "text"
+      },
+      {
+       "name": "text089",
+       "required": false,
+       "label": "STANDING",
+       "widget": "string"
+      },
+      {
+       "name": "image090",
+       "required": false,
+       "label": "Image 090",
+       "widget": "image"
+      },
+      {
+       "name": "text091",
+       "required": false,
+       "label": "THE HOUSE OF GOD",
+       "widget": "string"
+      },
+      {
+       "name": "image092",
+       "required": false,
+       "label": "Image 092",
+       "widget": "image"
+      },
+      {
+       "name": "text093",
+       "required": false,
+       "label": "THE ALTAR ROOM",
+       "widget": "string"
+      },
+      {
+       "name": "image094",
+       "required": false,
+       "label": "Image 094",
+       "widget": "image"
+      },
+      {
+       "name": "text095",
+       "required": false,
+       "label": "THE BATHHOUSE",
+       "widget": "string"
+      },
+      {
+       "name": "image096",
+       "required": false,
+       "label": "Image 096",
+       "widget": "image"
+      },
+      {
+       "name": "image097",
+       "required": false,
+       "label": "Image 097",
+       "widget": "image"
+      },
+      {
+       "name": "text098",
+       "required": false,
+       "label": "The Dressing Room",
+       "widget": "string"
+      },
+      {
+       "name": "image099",
+       "required": false,
+       "label": "Image 099",
+       "widget": "image"
+      },
+      {
+       "name": "text100",
+       "required": false,
+       "label": "The Altar Room",
+       "widget": "string"
+      },
+      {
+       "name": "image101",
+       "required": false,
+       "label": "Image 101",
+       "widget": "image"
+      },
+      {
+       "name": "text102",
+       "required": false,
+       "label": "The Kitchen Apothecary",
+       "widget": "string"
+      },
+      {
+       "name": "text103",
+       "required": false,
+       "label": "Welcome and goodbye cards",
+       "widget": "string"
+      },
+      {
+       "name": "text104",
+       "required": false,
+       "label": "Cards that bookend a post, in lilac and plum. They greet a n",
+       "widget": "text"
+      },
+      {
+       "name": "image105",
+       "required": false,
+       "label": "Image 105",
+       "widget": "image"
+      },
+      {
+       "name": "image106",
+       "required": false,
+       "label": "Image 106",
+       "widget": "image"
+      },
+      {
+       "name": "image107",
+       "required": false,
+       "label": "Image 107",
+       "widget": "image"
+      },
+      {
+       "name": "image108",
+       "required": false,
+       "label": "Image 108",
+       "widget": "image"
+      },
+      {
+       "name": "image109",
+       "required": false,
+       "label": "Image 109",
+       "widget": "image"
+      },
+      {
+       "name": "image110",
+       "required": false,
+       "label": "Image 110",
+       "widget": "image"
+      },
+      {
+       "name": "text111",
+       "required": false,
+       "label": "Small details",
+       "widget": "string"
+      },
+      {
+       "name": "text112",
+       "required": false,
+       "label": "Custom cursors turn browsing into part of the experience.",
+       "widget": "string"
+      },
+      {
+       "name": "image113",
+       "required": false,
+       "label": "Image 113",
+       "widget": "image"
+      },
+      {
+       "name": "text114",
+       "required": false,
+       "label": "Pointer",
+       "widget": "string"
+      },
+      {
+       "name": "image115",
+       "required": false,
+       "label": "Image 115",
+       "widget": "image"
+      },
+      {
+       "name": "text116",
+       "required": false,
+       "label": "Open eye",
+       "widget": "string"
+      },
+      {
+       "name": "image117",
+       "required": false,
+       "label": "Image 117",
+       "widget": "image"
+      },
+      {
+       "name": "text118",
+       "required": false,
+       "label": "Spectacles",
+       "widget": "string"
+      },
+      {
+       "name": "text119",
+       "required": false,
+       "label": "Come in. Slow down. Reconnect.",
+       "widget": "string"
+      },
+      {
+       "name": "text120",
+       "required": false,
+       "label": "In use",
+       "widget": "string"
+      },
+      {
+       "name": "image121",
+       "required": false,
+       "label": "Image 121",
+       "widget": "image"
+      },
+      {
+       "name": "text122",
+       "required": false,
+       "label": "Inside a post: the HEARTH column header on the plum reading ",
+       "widget": "string"
+      },
+      {
+       "name": "text123",
+       "required": false,
+       "label": "Palette and type",
+       "widget": "string"
+      },
+      {
+       "name": "text124",
+       "required": false,
+       "label": "Plum",
+       "widget": "string"
+      },
+      {
+       "name": "text125",
+       "required": false,
+       "label": "#643A65",
+       "widget": "string"
+      },
+      {
+       "name": "text126",
+       "required": false,
+       "label": "Reading pages, headers",
+       "widget": "string"
+      },
+      {
+       "name": "text127",
+       "required": false,
+       "label": "Lilac",
+       "widget": "string"
+      },
+      {
+       "name": "text128",
+       "required": false,
+       "label": "#C8A2C8",
+       "widget": "string"
+      },
+      {
+       "name": "text129",
+       "required": false,
+       "label": "Welcome, accents",
+       "widget": "string"
+      },
+      {
+       "name": "text130",
+       "required": false,
+       "label": "White",
+       "widget": "string"
+      },
+      {
+       "name": "text131",
+       "required": false,
+       "label": "#FFFFFF",
+       "widget": "string"
+      },
+      {
+       "name": "text132",
+       "required": false,
+       "label": "Header and footer",
+       "widget": "string"
+      },
+      {
+       "name": "text133",
+       "required": false,
+       "label": "Display type is Fascinate for its art deco character, with I",
+       "widget": "text"
+      },
+      {
+       "name": "text134",
+       "required": false,
+       "label": "Visit the publication ↗",
+       "widget": "string"
+      },
+      {
+       "name": "text135",
+       "required": false,
+       "label": "Next: D’Aura →",
+       "widget": "string"
+      },
+      {
+       "name": "text136",
+       "required": false,
+       "label": "All work",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "daura",
+     "label": "Daura",
+     "file": "content/pages/daura.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All work",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "D’Aura",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Culture, Embodied. A cultural education platform with an ide",
+       "widget": "text"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Type",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Brand identity and guidelines",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Platform",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Cultural education, seasonal zines",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Designed by",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Zara, 2024",
+       "widget": "string"
+      },
+      {
+       "name": "image010",
+       "required": false,
+       "label": "Image 010",
+       "widget": "image"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "The cover of the D’Aura brand guidelines.",
+       "widget": "string"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "The brand in brief",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "D’Aura is a place to build cultural literacy and social poli",
+       "widget": "text"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "Values",
+       "widget": "string"
+      },
+      {
+       "name": "text015",
+       "required": false,
+       "label": "Cultural literacy, refinement made accessible, constant lear",
+       "widget": "text"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "Tone",
+       "widget": "string"
+      },
+      {
+       "name": "text017",
+       "required": false,
+       "label": "Sophisticated and elegant, yet warm and inclusive. Knowledge",
+       "widget": "text"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "Offer",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "Cultural education courses, personalised coaching, and corpo",
+       "widget": "text"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "The logo",
+       "widget": "string"
+      },
+      {
+       "name": "image021",
+       "required": false,
+       "label": "Image 021",
+       "widget": "image"
+      },
+      {
+       "name": "text022",
+       "required": false,
+       "label": "The primary logo: a four-petal mark above the TAN-PEARL word",
+       "widget": "string"
+      },
+      {
+       "name": "image023",
+       "required": false,
+       "label": "Image 023",
+       "widget": "image"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "Four colourways: cream on gold, orange on cream, gold on gre",
+       "widget": "text"
+      },
+      {
+       "name": "text025",
+       "required": false,
+       "label": "The mark joins two ideas. Petals opening stand for knowledge",
+       "widget": "text"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Do’s and don’ts",
+       "widget": "string"
+      },
+      {
+       "name": "image027",
+       "required": false,
+       "label": "Image 027",
+       "widget": "image"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "Approved placements on colour and photography. Gradients, ti",
+       "widget": "text"
+      },
+      {
+       "name": "text029",
+       "required": false,
+       "label": "Colour",
+       "widget": "string"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Deep burnt orange leads, with ivory and soft gold for timele",
+       "widget": "text"
+      },
+      {
+       "name": "text031",
+       "required": false,
+       "label": "Burnt orange",
+       "widget": "string"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "#C33800",
+       "widget": "string"
+      },
+      {
+       "name": "text033",
+       "required": false,
+       "label": "Soft gold",
+       "widget": "string"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "#BFA439",
+       "widget": "string"
+      },
+      {
+       "name": "text035",
+       "required": false,
+       "label": "Ivory",
+       "widget": "string"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "#FEFFCC",
+       "widget": "string"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "Light grey",
+       "widget": "string"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "#F2F2F2",
+       "widget": "string"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Black",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "Cultural refinement",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "Timeless elegance",
+       "widget": "string"
+      },
+      {
+       "name": "text042",
+       "required": false,
+       "label": "Modernity",
+       "widget": "string"
+      },
+      {
+       "name": "text043",
+       "required": false,
+       "label": "Luxury",
+       "widget": "string"
+      },
+      {
+       "name": "text044",
+       "required": false,
+       "label": "Contemporary",
+       "widget": "string"
+      },
+      {
+       "name": "text045",
+       "required": false,
+       "label": "Typography",
+       "widget": "string"
+      },
+      {
+       "name": "text046",
+       "required": false,
+       "label": "TAN-PEARL for headings, a delicate serif with curling letter",
+       "widget": "text"
+      },
+      {
+       "name": "image047",
+       "required": false,
+       "label": "Image 047",
+       "widget": "image"
+      },
+      {
+       "name": "text048",
+       "required": false,
+       "label": "TAN-PEARL for display and Candara for reading.",
+       "widget": "string"
+      },
+      {
+       "name": "text049",
+       "required": false,
+       "label": "The moodboard",
+       "widget": "string"
+      },
+      {
+       "name": "image050",
+       "required": false,
+       "label": "Image 050",
+       "widget": "image"
+      },
+      {
+       "name": "text051",
+       "required": false,
+       "label": "Vintage editorial, portraiture, ornate interiors and print l",
+       "widget": "string"
+      },
+      {
+       "name": "text052",
+       "required": false,
+       "label": "The feeling",
+       "widget": "string"
+      },
+      {
+       "name": "text053",
+       "required": false,
+       "label": "Type as hero.",
+       "widget": "string"
+      },
+      {
+       "name": "text054",
+       "required": false,
+       "label": "Headlines carry the layout, set big against quiet background",
+       "widget": "string"
+      },
+      {
+       "name": "text055",
+       "required": false,
+       "label": "Photo as placed object.",
+       "widget": "string"
+      },
+      {
+       "name": "text056",
+       "required": false,
+       "label": "Images sit on the page like cut-outs and prints.",
+       "widget": "string"
+      },
+      {
+       "name": "text057",
+       "required": false,
+       "label": "Grain and paper.",
+       "widget": "string"
+      },
+      {
+       "name": "text058",
+       "required": false,
+       "label": "Texture on everything, so digital posts feel printed.",
+       "widget": "string"
+      },
+      {
+       "name": "text059",
+       "required": false,
+       "label": "Seasonal zines.",
+       "widget": "string"
+      },
+      {
+       "name": "text060",
+       "required": false,
+       "label": "Season 1 Yoruba Àṣà, Season 2 Otaku, Season 3 Old Money.",
+       "widget": "string"
+      },
+      {
+       "name": "text061",
+       "required": false,
+       "label": "In print",
+       "widget": "string"
+      },
+      {
+       "name": "text062",
+       "required": false,
+       "label": "The identity stretches across stationery, large-format and e",
+       "widget": "string"
+      },
+      {
+       "name": "image063",
+       "required": false,
+       "label": "Image 063",
+       "widget": "image"
+      },
+      {
+       "name": "text064",
+       "required": false,
+       "label": "Stationery",
+       "widget": "string"
+      },
+      {
+       "name": "image065",
+       "required": false,
+       "label": "Image 065",
+       "widget": "image"
+      },
+      {
+       "name": "text066",
+       "required": false,
+       "label": "Billboard",
+       "widget": "string"
+      },
+      {
+       "name": "image067",
+       "required": false,
+       "label": "Image 067",
+       "widget": "image"
+      },
+      {
+       "name": "text068",
+       "required": false,
+       "label": "Magazine cover",
+       "widget": "string"
+      },
+      {
+       "name": "image069",
+       "required": false,
+       "label": "Image 069",
+       "widget": "image"
+      },
+      {
+       "name": "text070",
+       "required": false,
+       "label": "Editorial spread",
+       "widget": "string"
+      },
+      {
+       "name": "image071",
+       "required": false,
+       "label": "Image 071",
+       "widget": "image"
+      },
+      {
+       "name": "text072",
+       "required": false,
+       "label": "Tote bag",
+       "widget": "string"
+      },
+      {
+       "name": "image073",
+       "required": false,
+       "label": "Image 073",
+       "widget": "image"
+      },
+      {
+       "name": "text074",
+       "required": false,
+       "label": "Book cover: Embrace Your Style",
+       "widget": "string"
+      },
+      {
+       "name": "text075",
+       "required": false,
+       "label": "Online",
+       "widget": "string"
+      },
+      {
+       "name": "text076",
+       "required": false,
+       "label": "On screen, the system becomes a social carousel series, a la",
+       "widget": "text"
+      },
+      {
+       "name": "image077",
+       "required": false,
+       "label": "Image 077",
+       "widget": "image"
+      },
+      {
+       "name": "text078",
+       "required": false,
+       "label": "The Cultural Elegance Series carousel.",
+       "widget": "string"
+      },
+      {
+       "name": "image079",
+       "required": false,
+       "label": "Image 079",
+       "widget": "image"
+      },
+      {
+       "name": "text080",
+       "required": false,
+       "label": "Landing page: “Start with an understanding.”",
+       "widget": "string"
+      },
+      {
+       "name": "image081",
+       "required": false,
+       "label": "Image 081",
+       "widget": "image"
+      },
+      {
+       "name": "text082",
+       "required": false,
+       "label": "Blog and newsletter.",
+       "widget": "string"
+      },
+      {
+       "name": "text083",
+       "required": false,
+       "label": "Instagram posts",
+       "widget": "string"
+      },
+      {
+       "name": "text084",
+       "required": false,
+       "label": "The identity at feed scale: crumpled paper, big TAN-PEARL he",
+       "widget": "text"
+      },
+      {
+       "name": "image085",
+       "required": false,
+       "label": "Image 085",
+       "widget": "image"
+      },
+      {
+       "name": "image086",
+       "required": false,
+       "label": "Image 086",
+       "widget": "image"
+      },
+      {
+       "name": "image087",
+       "required": false,
+       "label": "Image 087",
+       "widget": "image"
+      },
+      {
+       "name": "image088",
+       "required": false,
+       "label": "Image 088",
+       "widget": "image"
+      },
+      {
+       "name": "image089",
+       "required": false,
+       "label": "Image 089",
+       "widget": "image"
+      },
+      {
+       "name": "image090",
+       "required": false,
+       "label": "Image 090",
+       "widget": "image"
+      },
+      {
+       "name": "image091",
+       "required": false,
+       "label": "Image 091",
+       "widget": "image"
+      },
+      {
+       "name": "text092",
+       "required": false,
+       "label": "← The Dwelling Space",
+       "widget": "string"
+      },
+      {
+       "name": "text093",
+       "required": false,
+       "label": "Next: Color Theory →",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "color-theory",
+     "label": "Color Theory",
+     "file": "content/pages/color-theory.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "← All work",
+       "widget": "string"
+      },
+      {
+       "name": "image002",
+       "required": false,
+       "label": "Image 002",
+       "widget": "image"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "A digital fashion magazine where fashion is feeling and styl",
+       "widget": "text"
+      },
+      {
+       "name": "text004",
+       "required": false,
+       "label": "Type",
+       "widget": "string"
+      },
+      {
+       "name": "text005",
+       "required": false,
+       "label": "Magazine brand, content and editorial design",
+       "widget": "string"
+      },
+      {
+       "name": "text006",
+       "required": false,
+       "label": "Home",
+       "widget": "string"
+      },
+      {
+       "name": "text007",
+       "required": false,
+       "label": "Instagram: @colortheorymagazine",
+       "widget": "string"
+      },
+      {
+       "name": "text008",
+       "required": false,
+       "label": "Issue 02, July 2025",
+       "widget": "string"
+      },
+      {
+       "name": "text009",
+       "required": false,
+       "label": "Future Refracted",
+       "widget": "string"
+      },
+      {
+       "name": "text010",
+       "required": false,
+       "label": "The idea",
+       "widget": "string"
+      },
+      {
+       "name": "text011",
+       "required": false,
+       "label": "Color Theory treats fashion as a way of reading the world. P",
+       "widget": "text"
+      },
+      {
+       "name": "text012",
+       "required": false,
+       "label": "Fashion as feeling. Style as language.",
+       "widget": "string"
+      },
+      {
+       "name": "text013",
+       "required": false,
+       "label": "The wordmark",
+       "widget": "string"
+      },
+      {
+       "name": "text014",
+       "required": false,
+       "label": "A heavy condensed wordmark in capitals with a line struck th",
+       "widget": "text"
+      },
+      {
+       "name": "image015",
+       "required": false,
+       "label": "Image 015",
+       "widget": "image"
+      },
+      {
+       "name": "text016",
+       "required": false,
+       "label": "On image: white wordmark over pleated fabric",
+       "widget": "string"
+      },
+      {
+       "name": "image017",
+       "required": false,
+       "label": "Image 017",
+       "widget": "image"
+      },
+      {
+       "name": "text018",
+       "required": false,
+       "label": "On white: the black version",
+       "widget": "string"
+      },
+      {
+       "name": "text019",
+       "required": false,
+       "label": "The feed",
+       "widget": "string"
+      },
+      {
+       "name": "text020",
+       "required": false,
+       "label": "A cover story, quote cards on torn paper, a colour wheel, fa",
+       "widget": "text"
+      },
+      {
+       "name": "image021",
+       "required": false,
+       "label": "Image 021",
+       "widget": "image"
+      },
+      {
+       "name": "image022",
+       "required": false,
+       "label": "Image 022",
+       "widget": "image"
+      },
+      {
+       "name": "text023",
+       "required": false,
+       "label": "Six ways to cover one story",
+       "widget": "string"
+      },
+      {
+       "name": "text024",
+       "required": false,
+       "label": "One post, the psychology of Vivienne Westwood’s FW 2025 colo",
+       "widget": "text"
+      },
+      {
+       "name": "image025",
+       "required": false,
+       "label": "Image 025",
+       "widget": "image"
+      },
+      {
+       "name": "text026",
+       "required": false,
+       "label": "Option A: stacked serif",
+       "widget": "string"
+      },
+      {
+       "name": "image027",
+       "required": false,
+       "label": "Image 027",
+       "widget": "image"
+      },
+      {
+       "name": "text028",
+       "required": false,
+       "label": "Option B: runway photograph",
+       "widget": "string"
+      },
+      {
+       "name": "image029",
+       "required": false,
+       "label": "Image 029",
+       "widget": "image"
+      },
+      {
+       "name": "text030",
+       "required": false,
+       "label": "Option C: wordmark on top",
+       "widget": "string"
+      },
+      {
+       "name": "image031",
+       "required": false,
+       "label": "Image 031",
+       "widget": "image"
+      },
+      {
+       "name": "text032",
+       "required": false,
+       "label": "Option D: bottom-aligned title",
+       "widget": "string"
+      },
+      {
+       "name": "image033",
+       "required": false,
+       "label": "Image 033",
+       "widget": "image"
+      },
+      {
+       "name": "text034",
+       "required": false,
+       "label": "Option E: centred title",
+       "widget": "string"
+      },
+      {
+       "name": "image035",
+       "required": false,
+       "label": "Image 035",
+       "widget": "image"
+      },
+      {
+       "name": "text036",
+       "required": false,
+       "label": "Option F: wordmark on top, script lead-in",
+       "widget": "string"
+      },
+      {
+       "name": "text037",
+       "required": false,
+       "label": "Columns and pillars",
+       "widget": "string"
+      },
+      {
+       "name": "text038",
+       "required": false,
+       "label": "The editorial calendar plans the magazine in three strands: ",
+       "widget": "text"
+      },
+      {
+       "name": "text039",
+       "required": false,
+       "label": "Color Psychology Deep Dive",
+       "widget": "string"
+      },
+      {
+       "name": "text040",
+       "required": false,
+       "label": "Fashion Is a Translation",
+       "widget": "string"
+      },
+      {
+       "name": "text041",
+       "required": false,
+       "label": "Icons of Fashion",
+       "widget": "string"
+      },
+      {
+       "name": "text042",
+       "required": false,
+       "label": "The Language of Fashion",
+       "widget": "string"
+      },
+      {
+       "name": "text043",
+       "required": false,
+       "label": "Hot or Not",
+       "widget": "string"
+      },
+      {
+       "name": "text044",
+       "required": false,
+       "label": "The Archive Speaks",
+       "widget": "string"
+      },
+      {
+       "name": "text045",
+       "required": false,
+       "label": "Moodboard Monday",
+       "widget": "string"
+      },
+      {
+       "name": "text046",
+       "required": false,
+       "label": "Editor’s Desk Reel",
+       "widget": "string"
+      },
+      {
+       "name": "text047",
+       "required": false,
+       "label": "The Color Wheel in Action",
+       "widget": "string"
+      },
+      {
+       "name": "image048",
+       "required": false,
+       "label": "Image 048",
+       "widget": "image"
+      },
+      {
+       "name": "text049",
+       "required": false,
+       "label": "The editorial calendar: weekly cards by day, a dated events ",
+       "widget": "text"
+      },
+      {
+       "name": "text050",
+       "required": false,
+       "label": "Moodboards",
+       "widget": "string"
+      },
+      {
+       "name": "image051",
+       "required": false,
+       "label": "Image 051",
+       "widget": "image"
+      },
+      {
+       "name": "text052",
+       "required": false,
+       "label": "Fashion moodboard: saturated colour, bold styling and editor",
+       "widget": "text"
+      },
+      {
+       "name": "image053",
+       "required": false,
+       "label": "Image 053",
+       "widget": "image"
+      },
+      {
+       "name": "text054",
+       "required": false,
+       "label": "Styling board: editorial storytelling, style as narrative, h",
+       "widget": "text"
+      },
+      {
+       "name": "text055",
+       "required": false,
+       "label": "Colour and type",
+       "widget": "string"
+      },
+      {
+       "name": "text056",
+       "required": false,
+       "label": "A neutral base with four muted secondary colours: a brick re",
+       "widget": "text"
+      },
+      {
+       "name": "text057",
+       "required": false,
+       "label": "Primary",
+       "widget": "string"
+      },
+      {
+       "name": "text058",
+       "required": false,
+       "label": "Black",
+       "widget": "string"
+      },
+      {
+       "name": "text059",
+       "required": false,
+       "label": "Alabaster",
+       "widget": "string"
+      },
+      {
+       "name": "text060",
+       "required": false,
+       "label": "#FAFAFA",
+       "widget": "string"
+      },
+      {
+       "name": "text061",
+       "required": false,
+       "label": "Secondary",
+       "widget": "string"
+      },
+      {
+       "name": "text062",
+       "required": false,
+       "label": "Mojo",
+       "widget": "string"
+      },
+      {
+       "name": "text063",
+       "required": false,
+       "label": "#C2453C",
+       "widget": "string"
+      },
+      {
+       "name": "text064",
+       "required": false,
+       "label": "Willow Grove",
+       "widget": "string"
+      },
+      {
+       "name": "text065",
+       "required": false,
+       "label": "#6B7D5F",
+       "widget": "string"
+      },
+      {
+       "name": "text066",
+       "required": false,
+       "label": "Soft Amber",
+       "widget": "string"
+      },
+      {
+       "name": "text067",
+       "required": false,
+       "label": "#D8CAB8",
+       "widget": "string"
+      },
+      {
+       "name": "text068",
+       "required": false,
+       "label": "Blue Bayoux",
+       "widget": "string"
+      },
+      {
+       "name": "text069",
+       "required": false,
+       "label": "#4A5D73",
+       "widget": "string"
+      },
+      {
+       "name": "text070",
+       "required": false,
+       "label": "Headlines are high-contrast serifs with italic script accent",
+       "widget": "text"
+      },
+      {
+       "name": "text071",
+       "required": false,
+       "label": "← D’Aura",
+       "widget": "string"
+      },
+      {
+       "name": "text072",
+       "required": false,
+       "label": "All work",
+       "widget": "string"
+      }
+     ]
+    },
+    {
+     "name": "footer",
+     "label": "Footer",
+     "file": "content/pages/footer.json",
+     "fields": [
+      {
+       "name": "text001",
+       "required": false,
+       "label": "The Strategy Room",
+       "widget": "string"
+      },
+      {
+       "name": "text002",
+       "required": false,
+       "label": "© 2026 The Strategy Room ·",
+       "widget": "string"
+      },
+      {
+       "name": "text003",
+       "required": false,
+       "label": "Book a call",
+       "widget": "string"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "settings",
+   "label": "Design",
+   "files": [
+    {
+     "name": "design",
+     "label": "Colours and home page order",
+     "file": "content/design.json",
+     "fields": [
+      {
+       "name": "red",
+       "label": "Plum",
+       "widget": "color"
+      },
+      {
+       "name": "pink",
+       "label": "Lilac",
+       "widget": "color"
+      },
+      {
+       "name": "plum",
+       "label": "Night",
+       "widget": "color"
+      },
+      {
+       "name": "blush",
+       "label": "Blush",
+       "widget": "color"
+      },
+      {
+       "name": "blue",
+       "label": "Blue",
+       "widget": "color"
+      },
+      {
+       "name": "order",
+       "label": "Home page sections (drag to reorder)",
+       "widget": "list",
+       "field": {
+        "name": "section",
+        "label": "Section",
+        "widget": "string"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
