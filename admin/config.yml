@@ -31,6 +31,18 @@
      "time_format": false
     },
     {
+     "name": "cover",
+     "label": "Cover image (1600 × 900)",
+     "widget": "image",
+     "required": false
+    },
+    {
+     "name": "excerpt",
+     "label": "Excerpt (one or two sentences)",
+     "widget": "text",
+     "required": false
+    },
+    {
      "name": "body",
      "label": "Article",
      "widget": "markdown",
