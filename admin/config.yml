@@ -7503,6 +7503,46 @@
        }
       }
      ]
+    },
+    {
+     "name": "payments",
+     "label": "Payment page",
+     "file": "content/payments.json",
+     "fields": [
+      {
+       "name": "heading",
+       "label": "Heading",
+       "widget": "string"
+      },
+      {
+       "name": "intro",
+       "label": "Introduction",
+       "widget": "string"
+      },
+      {
+       "name": "link",
+       "label": "Paystack link",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "items",
+       "label": "Services",
+       "widget": "list",
+       "fields": [
+        {
+         "name": "name",
+         "label": "Service",
+         "widget": "string"
+        },
+        {
+         "name": "price",
+         "label": "Price",
+         "widget": "string"
+        }
+       ]
+      }
+     ]
     }
    ]
   }
