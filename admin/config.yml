@@ -21,7 +21,17 @@
     },
     {
      "name": "category",
-     "label": "Category"
+     "label": "Category",
+     "widget": "relation",
+     "collection": "settings",
+     "file": "categories",
+     "value_field": "{{list.*}}",
+     "display_fields": [
+      "{{list.*}}"
+     ],
+     "search_fields": [
+      "{{list.*}}"
+     ]
     },
     {
      "name": "date",
@@ -47,6 +57,18 @@
      "name": "excerpt",
      "label": "Excerpt (one or two sentences)",
      "widget": "text",
+     "required": false
+    },
+    {
+     "name": "audio",
+     "label": "Voice note (mp3 or m4a)",
+     "widget": "file",
+     "required": false
+    },
+    {
+     "name": "video",
+     "label": "Video link (YouTube or Vimeo)",
+     "widget": "string",
      "required": false
     },
     {
@@ -7460,6 +7482,23 @@
        "field": {
         "name": "section",
         "label": "Section",
+        "widget": "string"
+       }
+      }
+     ]
+    },
+    {
+     "name": "categories",
+     "label": "Article categories",
+     "file": "content/categories.json",
+     "fields": [
+      {
+       "name": "list",
+       "label": "Categories",
+       "widget": "list",
+       "field": {
+        "name": "name",
+        "label": "Category",
         "widget": "string"
        }
       }
