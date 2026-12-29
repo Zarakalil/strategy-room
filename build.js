@@ -4,14 +4,23 @@ const json=f=>JSON.parse(fs.readFileSync(f,'utf8'));
 let html=fs.readFileSync('src/template.html','utf8');
 const pages={};for(const f of fs.readdirSync('content/pages'))pages[f.replace('.json','')]=json('content/pages/'+f);
 html=html.replace(/\{\{([\w-]+)\.(\w+)\}\}/g,(m,g,k)=>esc(pages[g]?.[k]));
+const embed=h=>h.replace(/<p>\s*<a href="([^"]+)"[^>]*>([^<]*)<\/a>\s*<\/p>/g,(all,u,label)=>media(u)||all);
+const media=u=>{let m;
+ const frame=(src,cls)=>`<iframe class="${cls}" src="${src}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Embedded media"></iframe>`;
+ if(m=u.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{11})/))return frame('https://www.youtube-nocookie.com/embed/'+m[1],'vid');
+ if(m=u.match(/vimeo\.com\/(\d+)/))return frame('https://player.vimeo.com/video/'+m[1],'vid');
+ if(m=u.match(/open\.spotify\.com\/(episode|show|track|album|playlist)\/(\w+)/))return frame(`https://open.spotify.com/embed/${m[1]}/${m[2]}`,'spot');
+ if(/\.(mp3|m4a|aac|wav|ogg)$/i.test(u))return `<audio controls preload="metadata" src="${u}"></audio>`;
+ if(/\.(mp4|webm)$/i.test(u))return `<video controls preload="metadata" src="${u}"></video>`;
+ return ''};
 const notes=fs.readdirSync('content/articles').filter(f=>f.endsWith('.md')).map(f=>{
  const [,head,body]=fs.readFileSync('content/articles/'+f,'utf8').match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
  const d={slug:'note-'+f.replace('.md','').replace(/^note-/,'').replace(/[^\w-]/g,''),body:body.trim()};
  for(const line of head.split('\n')){const m=line.match(/^(\w+):\s*(.*)$/);if(m){let v=m[2].trim();if(v[0]=='"')v=JSON.parse(v);else if(v[0]=="'")v=v.slice(1,-1).replace(/''/g,"'");d[m[1]]=v}}
- return d}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ if(!d.body&&(d.audio||d.video))d.body=' ';return d}).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 const card=n=>{
  const cover=n.cover||(n.body.match(/!\[[^\]]*\]\(<?([^)>\s]+)/)||[])[1];
- let text=n.excerpt||n.body.replace(/!\[[^\]]*\]\([^)]*\)/g,'').split(/\n\s*\n/).map(p=>p.trim()).find(p=>p&&!/^(#|!|<|>|-)/.test(p))||'';
+ let text=n.excerpt||n.body.replace(/!\[[^\]]*\]\([^)]*\)/g,'').split(/\n\s*\n/).map(p=>p.trim()).find(p=>p&&!/^(#|!|<|>|-|https?:|\[[^\]]*\]\([^)]*\)$)/.test(p))||'';
  text=text.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]*)\]\([^)]*\)/g,'$1').replace(/[*_`]/g,'').trim();
  if(text.length>130)text=text.slice(0,130).replace(/\s+\S*$/,'')+'…';
  const pic=cover?`<img class="cover" src="${esc(cover)}" alt="">`:'';
@@ -19,8 +28,8 @@ const card=n=>{
 const picked=notes.filter(n=>String(n.featured)==='true');
 const cards=(picked.length?picked:notes).map(card).join('\n');
 const full=notes.filter(n=>n.body);
-html=html.replace('{{ARTICLES}}',()=>cards).replace('</head>',()=>'<style>.jr .cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:16px}.jr .ex{font-size:17px;line-height:1.6;margin:10px 0 0}.post{max-width:760px;margin:auto}.post>.hand{font-size:28px;color:var(--blue)}.post h1{font-size:clamp(38px,6vw,68px);margin:4px 0 28px}.post p{font-size:19px;line-height:1.75;text-align:justify;hyphens:auto}.post li{text-align:justify}.post img{display:block;width:100%;max-width:100%;height:auto;border-radius:16px;margin:12px 0}.post h2{font:400 30px Shrikhand,serif;margin:38px 0 12px}.post .sale{margin-top:48px}.post .sale h2{color:#fff;margin-top:0}</style></head>');
-const posts=full.map(n=>`<article class="pg" id="p-${n.slug}" hidden><a class="back" href="#journal">← All notes</a><div class="post"><span class="hand">${esc(n.category)}</span><h1 class="d">${esc(n.title)}</h1>${marked.parse(n.body)}<div class="sale"><h2 class="sub">Want your brand to feel like one thing?</h2><div class="cta"><a class="btn" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call ↗</a></div></div></div></article>`).join('\n');
+html=html.replace('{{ARTICLES}}',()=>cards).replace('</head>',()=>'<style>.jr .cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:16px}.jr .ex{font-size:17px;line-height:1.6;margin:10px 0 0}.post audio{width:100%;margin:8px 0 24px}.post video,.post iframe{width:100%;border:0;border-radius:16px;margin:12px 0}.post iframe.vid{aspect-ratio:16/9}.post iframe.spot{height:232px}.post{max-width:760px;margin:auto}.post>.hand{font-size:28px;color:var(--blue)}.post h1{font-size:clamp(38px,6vw,68px);margin:4px 0 28px}.post p{font-size:19px;line-height:1.75;text-align:justify;hyphens:auto}.post li{text-align:justify}.post img{display:block;width:100%;max-width:100%;height:auto;border-radius:16px;margin:12px 0}.post h2{font:400 30px Shrikhand,serif;margin:38px 0 12px}.post .sale{margin-top:48px}.post .sale h2{color:#fff;margin-top:0}</style></head>');
+const posts=full.map(n=>`<article class="pg" id="p-${n.slug}" hidden><a class="back" href="#journal">← All notes</a><div class="post"><span class="hand">${esc(n.category)}</span><h1 class="d">${esc(n.title)}</h1>${n.audio?`<p class="hand">Listen to this note</p><audio controls preload="metadata" src="${esc(encodeURI(n.audio))}"></audio>`:''}${n.video?media(esc(n.video)):''}${embed(marked.parse(n.body))}<div class="sale"><h2 class="sub">Want your brand to feel like one thing?</h2><div class="cta"><a class="btn" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call ↗</a></div></div></div></article>`).join('\n');
 const at=html.indexOf('<article class="pg');html=html.slice(0,at)+posts+html.slice(at);
 html=html.replace('"strategy-room"];',()=>'"strategy-room"'+full.map(n=>',"'+n.slug+'"').join('')+'];');
 const title=(html.match(/<section id="journal"[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/)||[])[1]||'Notes from the room.';
