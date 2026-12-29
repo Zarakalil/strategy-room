@@ -49,6 +49,15 @@ html=html.replace('</head>',()=>`<style>#p-notes .lead{display:grid;grid-templat
 @media(max-width:760px){#p-notes .lead,#p-notes .row{grid-template-columns:1fr;gap:14px}}</style></head>`);
 const first=html.indexOf('<article class="pg');html=html.slice(0,first)+journal+html.slice(first);
 html=html.replace(/href="#journal"/g,'href="#notes"').replace('"strategy-room"',()=>'"strategy-room","notes"');
+const pay=json('content/payments.json');
+const rows=(pay.items||[]).map(i=>`<div class="payrow"><b>${esc(i.name)}</b><span>${esc(i.price)}</span></div>`).join('');
+const payUrl=(pay.link||'').trim(),ok=/^https:\/\/(www\.)?paystack\.(com|shop)\//i.test(payUrl);
+const btn=ok?`<p>Enter the price of your service on the payment page.</p><a class="btn" href="${esc(payUrl)}" target="_blank" rel="noopener">Pay now ↗</a>`:`<a class="btn o" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call ↗</a>`;
+const payPage=`<article class="pg" id="p-pay" hidden><a class="back" href="#top">← Home</a><h1 class="d">${esc(pay.heading)}</h1><p style="font-size:20px;max-width:60ch">${esc(pay.intro)}</p><div class="pays">${rows}</div><div class="paygo">${btn}</div></article>\n`;
+const p0=html.indexOf('<article class="pg');html=html.slice(0,p0)+payPage+html.slice(p0);
+html=html.replace('"strategy-room"',()=>'"strategy-room","pay"').replace('</footer>',()=>'<p class="paylink"><a href="#pay">Make a payment</a></p></footer>');
+html=html.replace('</head>',()=>`<style>.pays{max-width:920px;margin-top:30px}.payrow{display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:center;padding:14px 0;font-size:19px}.paygo{margin-top:30px;font-size:18px}.paylink{text-align:center;width:100%}.paylink a{color:inherit}
+@media(max-width:760px){.payrow{grid-template-columns:1fr auto;gap:8px}}</style></head>`);
 // colours and home section order
 const d=json('content/design.json');
 const blocks={};for(const id of d.order){const m=html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[\\s\\S]*?</section>`));if(m)blocks[id]=m[0]}
