@@ -16,14 +16,28 @@ const card=n=>{
  if(text.length>130)text=text.slice(0,130).replace(/\s+\S*$/,'')+'…';
  const pic=cover?`<img class="cover" src="${esc(cover)}" alt="">`:'';
  return `<article>${pic&&n.body?`<a href="#${n.slug}">${pic}</a>`:pic}<span class="hand">${esc(n.category)}</span><h3>${n.body?`<a href="#${n.slug}">${esc(n.title)}</a>`:esc(n.title)}</h3>${text?`<p class="ex">${esc(text)}</p>`:''}</article>`};
-const cards=notes.map(card).join('\n');
+const picked=notes.filter(n=>String(n.featured)==='true');
+const cards=(picked.length?picked:notes).map(card).join('\n');
 const full=notes.filter(n=>n.body);
 html=html.replace('{{ARTICLES}}',()=>cards).replace('</head>',()=>'<style>.jr .cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;margin-bottom:16px}.jr .ex{font-size:17px;line-height:1.6;margin:10px 0 0}.post{max-width:760px;margin:auto}.post>.hand{font-size:28px;color:var(--blue)}.post h1{font-size:clamp(38px,6vw,68px);margin:4px 0 28px}.post p{font-size:19px;line-height:1.75;text-align:justify;hyphens:auto}.post li{text-align:justify}.post img{display:block;width:100%;max-width:100%;height:auto;border-radius:16px;margin:12px 0}.post h2{font:400 30px Shrikhand,serif;margin:38px 0 12px}.post .sale{margin-top:48px}.post .sale h2{color:#fff;margin-top:0}</style></head>');
 const posts=full.map(n=>`<article class="pg" id="p-${n.slug}" hidden><a class="back" href="#journal">← All notes</a><div class="post"><span class="hand">${esc(n.category)}</span><h1 class="d">${esc(n.title)}</h1>${marked.parse(n.body)}<div class="sale"><h2 class="sub">Want your brand to feel like one thing?</h2><div class="cta"><a class="btn" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call ↗</a></div></div></div></article>`).join('\n');
 const at=html.indexOf('<article class="pg');html=html.slice(0,at)+posts+html.slice(at);
 html=html.replace('"strategy-room"];',()=>'"strategy-room"'+full.map(n=>',"'+n.slug+'"').join('')+'];');
 const title=(html.match(/<section id="journal"[\s\S]*?<h2[^>]*>([\s\S]*?)<\/h2>/)||[])[1]||'Notes from the room.';
-const journal=`<article class="pg" id="p-notes" hidden><a class="back" href="#top">← Home</a><h1 class="d">${title}</h1><div class="jr">${cards}</div></article>\n`;
+const coverOf=n=>n.cover||(n.body.match(/!\[[^\]]*\]\(<?([^)>\s]+)/)||[])[1];
+const link=(n,x)=>n.body?`<a href="#${n.slug}">${x}</a>`:x;
+const item=(n,cls)=>{const c=card(n),ex=(c.match(/<p class="ex">[\s\S]*?<\/p>/)||[''])[0],pic=coverOf(n);
+ return `<div class="${cls}${pic?'':' nopic'}">${pic?link(n,`<img src="${esc(pic)}" alt="">`):''}<div><span class="hand">${esc(n.category)}</span><h2>${link(n,esc(n.title))}</h2>${ex}${n.body?`<a class="read" href="#${n.slug}">Read the note →</a>`:''}</div></div>`};
+const lead=notes.find(n=>n.body)||notes[0];
+const rest=notes.filter(n=>n!==lead);
+const journal=`<article class="pg" id="p-notes" hidden><a class="back" href="#top">← Home</a><h1 class="d">${title}</h1>${lead?item(lead,'lead'):''}<div class="more">${rest.map(n=>item(n,'row')).join('')}</div></article>\n`;
+html=html.replace('</head>',()=>`<style>#p-notes .lead{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;background:var(--red);color:#fff;border-radius:24px;padding:28px;margin:10px 0 56px}
+#p-notes .lead.nopic{grid-template-columns:1fr}#p-notes .lead h2{font:400 clamp(30px,3.6vw,50px)/1.15 Shrikhand,serif;margin:6px 0 14px;color:#fff}#p-notes .lead :is(a,p,.hand){color:#fff}
+#p-notes .lead img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}
+#p-notes .more{max-width:920px}#p-notes .row{display:grid;grid-template-columns:240px 1fr;gap:28px;align-items:center;margin-bottom:40px}#p-notes .row.nopic{grid-template-columns:1fr}
+#p-notes .row img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px}#p-notes .row h2{font:400 28px/1.25 Shrikhand,serif;margin:4px 0 8px}
+#p-notes h2 a{text-decoration:none}#p-notes .hand{font-size:24px}#p-notes .ex{font-size:18px;line-height:1.6;margin:0 0 12px}#p-notes .read{font-weight:700}
+@media(max-width:760px){#p-notes .lead,#p-notes .row{grid-template-columns:1fr;gap:14px}}</style></head>`);
 const first=html.indexOf('<article class="pg');html=html.slice(0,first)+journal+html.slice(first);
 html=html.replace(/href="#journal"/g,'href="#notes"').replace('"strategy-room"',()=>'"strategy-room","notes"');
 // colours and home section order
