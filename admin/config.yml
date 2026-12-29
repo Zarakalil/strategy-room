@@ -31,6 +31,13 @@
      "time_format": false
     },
     {
+     "name": "featured",
+     "label": "Show on home page",
+     "widget": "boolean",
+     "required": false,
+     "default": false
+    },
+    {
      "name": "cover",
      "label": "Cover image (1600 × 900)",
      "widget": "image",
