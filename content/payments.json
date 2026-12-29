@@ -1,66 +1,67 @@
 {
- "heading": "Make a payment",
- "intro": "Choose your service. If you’re not sure which one you need, book a call first.",
- "items": [
-  {
-   "name": "Business clarity",
-   "price": "$200",
-   "link": ""
-  },
-  {
-   "name": "Brand identity",
-   "price": "$500",
-   "link": ""
-  },
-  {
-   "name": "Core offering: the full brand kit",
-   "price": "$1,500",
-   "link": ""
-  },
-  {
-   "name": "Product development",
-   "price": "$500",
-   "link": ""
-  },
-  {
-   "name": "Ad management",
-   "price": "$250 a month",
-   "link": ""
-  },
-  {
-   "name": "Social media management",
-   "price": "$400 a month",
-   "link": ""
-  },
-  {
-   "name": "Single flyer",
-   "price": "$20",
-   "link": ""
-  },
-  {
-   "name": "Five flyers",
-   "price": "$70",
-   "link": ""
-  },
-  {
-   "name": "Business card",
-   "price": "$50",
-   "link": ""
-  },
-  {
-   "name": "Full set of print designs",
-   "price": "$500",
-   "link": ""
-  },
-  {
-   "name": "One social media template",
-   "price": "$20",
-   "link": ""
-  },
-  {
-   "name": "Full set of social media templates",
-   "price": "$100",
-   "link": ""
-  }
- ]
+  "heading": "Make a payment",
+  "intro": "Choose your service. If you’re not sure which one you need, book a call first.",
+  "link": "https://paystack.shop/pay/thestrategyroom",
+  "items": [
+    {
+      "name": "Business clarity",
+      "price": "$200",
+      "link": ""
+    },
+    {
+      "name": "Brand identity",
+      "price": "$500",
+      "link": ""
+    },
+    {
+      "name": "Core offering: the full brand kit",
+      "price": "$1,500",
+      "link": ""
+    },
+    {
+      "name": "Product development",
+      "price": "$500",
+      "link": ""
+    },
+    {
+      "name": "Ad management",
+      "price": "$250 a month",
+      "link": ""
+    },
+    {
+      "name": "Social media management",
+      "price": "$400 a month",
+      "link": ""
+    },
+    {
+      "name": "Single flyer",
+      "price": "$20",
+      "link": ""
+    },
+    {
+      "name": "Five flyers",
+      "price": "$70",
+      "link": ""
+    },
+    {
+      "name": "Business card",
+      "price": "$50",
+      "link": ""
+    },
+    {
+      "name": "Full set of print designs",
+      "price": "$500",
+      "link": ""
+    },
+    {
+      "name": "One social media template",
+      "price": "$20",
+      "link": ""
+    },
+    {
+      "name": "Full set of social media templates",
+      "price": "$100",
+      "link": ""
+    }
+  ]
 }
