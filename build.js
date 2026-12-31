@@ -58,6 +58,18 @@ const p0=html.indexOf('<article class="pg');html=html.slice(0,p0)+payPage+html.s
 html=html.replace('"strategy-room"',()=>'"strategy-room","pay"').replace('</footer>',()=>'<p class="paylink"><a href="#pay">Make a payment</a></p></footer>');
 html=html.replace('</head>',()=>`<style>.pays{max-width:920px;margin-top:30px}.payrow{display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:center;padding:14px 0;font-size:19px}.paygo{margin-top:30px;font-size:18px}.paylink{text-align:center;width:100%}.paylink a{color:inherit}
 @media(max-width:760px){.payrow{grid-template-columns:1fr auto;gap:8px}}</style></head>`);
+const shop=json('content/shop.json');
+const isFree=i=>/^(free|[^0-9]*0+(\.0+)?)?$/i.test(String(i.price||'').trim());
+const product=i=>{const u=(i.link||'').trim();if(!/^(https:\/\/|#[\w-]+$)/i.test(u))return '';
+ const out=u[0]==='#'?'':' target="_blank" rel="noopener"';
+ return `<div class="prod">${i.cover?`<a href="${esc(u)}"${out}><img src="${esc(i.cover)}" alt="${esc(i.title)}"></a>`:''}<span class="hand">${esc(i.type)}</span><h2>${esc(i.title)}</h2><p>${esc(i.description)}</p><p class="cost">${isFree(i)?'Free':esc(i.price)}</p><a class="btn" href="${esc(u)}"${out}>${isFree(i)?'Get it free':'Buy now ↗'}</a></div>`};
+const shopPage=`<article class="pg" id="p-shop" hidden><a class="back" href="#top">← Home</a><h1 class="d">${esc(shop.heading)}</h1><p style="font-size:20px;max-width:60ch">${esc(shop.intro)}</p><div class="prods">${[...(shop.items||[])].sort((a,b)=>isFree(a)-isFree(b)).map(product).join('')}</div></article>\n`;
+const s0=html.indexOf('<article class="pg');html=html.slice(0,s0)+shopPage+html.slice(s0);
+html=html.replace('"strategy-room"',()=>'"strategy-room","shop"');
+html=html.replace(/<header[\s\S]*?<\/header>/,h=>h.replace(/<a\b[^>]*href="#notes"/,m=>'<a href="#shop">Shop</a>'+m));
+html=html.replace('</head>',()=>`<style>.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 36px;margin-top:34px}.prod{display:flex;flex-direction:column;align-items:flex-start;max-width:360px}.prod img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:8px 8px 0 var(--pink);margin-bottom:20px}.prod .hand{font-size:24px;color:var(--blue)}.prod h2{font:400 27px/1.2 Shrikhand,serif;margin:4px 0 8px}.prod p{margin:0 0 10px;font-size:17px;line-height:1.55}.prod .cost{font:400 24px Shrikhand,serif}.prod .btn{margin-top:auto}</style></head>`);
+// purple ending card on sales pages: second button goes to the payment page
+html=html.replace(/<div class="sale">[\s\S]*?<\/article>/g,s=>s.replace(/<a\b[^>]*href="#contact"[^>]*>[\s\S]*?<\/a>/,'<a class="btn o" href="#pay">Make a payment</a>'));
 // colours and home section order
 const d=json('content/design.json');
 const blocks={};for(const id of d.order){const m=html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[\\s\\S]*?</section>`));if(m)blocks[id]=m[0]}
@@ -72,3 +84,5 @@ fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');
 fs.writeFileSync('dist/index.html',html);
 fs.cpSync('images','dist/images',{recursive:true});fs.cpSync('admin','dist/admin',{recursive:true});
 fs.copyFileSync('node_modules/@sveltia/cms/dist/sveltia-cms.js','dist/admin/sveltia-cms.js');
+
+for(const f of fs.readdirSync('.'))if(/\.pdf$/i.test(f))fs.copyFileSync(f,'dist/'+f);
