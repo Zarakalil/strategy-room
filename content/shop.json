@@ -1,0 +1,14 @@
+{
+ "heading": "Shop.",
+ "intro": "Guides and resources to help you build your business.",
+ "items": [
+  {
+   "title": "The Newsletter Brand Checklist",
+   "type": "Checklist",
+   "description": "Nine things your newsletter needs to look like you.",
+   "price": "0",
+   "cover": "/images/fb620b9136.jpg",
+   "link": "#checklist"
+  }
+ ]
+}
