@@ -7571,22 +7571,24 @@
     },
     {
      "name": "payments",
-     "label": "Payment page",
+     "label": "Payment links",
      "file": "content/payments.json",
      "fields": [
       {
        "name": "heading",
        "label": "Heading",
-       "widget": "string"
+       "widget": "string",
+       "required": false
       },
       {
        "name": "intro",
        "label": "Introduction",
-       "widget": "string"
+       "widget": "string",
+       "required": false
       },
       {
        "name": "link",
-       "label": "Paystack link",
+       "label": "General link (used when a service has none)",
        "widget": "string",
        "required": false
       },
@@ -7604,6 +7606,12 @@
          "name": "price",
          "label": "Price",
          "widget": "string"
+        },
+        {
+         "name": "link",
+         "label": "Selar link",
+         "widget": "string",
+         "required": false
         }
        ]
       }
