@@ -50,6 +50,8 @@ html=html.replace('</head>',()=>`<style>#p-notes .lead{display:grid;grid-templat
 const first=html.indexOf('<article class="pg');html=html.slice(0,first)+journal+html.slice(first);
 html=html.replace(/href="#journal"/g,'href="#notes"').replace('"strategy-room"',()=>'"strategy-room","notes"');
 const pay=json('content/payments.json');
+pay.items=pay.items||[];
+for(const [name,price,key] of [['Newsletter audit','$75','audit'],['Newsletter branding sprint','$250','sprint']])if(!pay.items.some(i=>i.name.toLowerCase().includes(key)))pay.items.push({name,price});
 const rows=(pay.items||[]).map(i=>`<div class="payrow"><b>${esc(i.name)}</b><span>${esc(i.price)}</span></div>`).join('');
 const payUrl=(pay.link||'').trim(),ok=/^https:\/\/(www\.)?paystack\.(com|shop)\//i.test(payUrl);
 const btn=ok?`<p>Enter the price of your service on the payment page.</p><a class="btn" href="${esc(payUrl)}" target="_blank" rel="noopener">Pay now ↗</a>`:`<a class="btn o" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call ↗</a>`;
@@ -63,13 +65,16 @@ const isFree=i=>/^(free|[^0-9]*0+(\.0+)?)?$/i.test(String(i.price||'').trim());
 const product=i=>{const u=(i.link||'').trim();if(!/^(https:\/\/|#[\w-]+$)/i.test(u))return '';
  const out=u[0]==='#'?'':' target="_blank" rel="noopener"';
  return `<div class="prod">${i.cover?`<a href="${esc(u)}"${out}><img src="${esc(i.cover)}" alt="${esc(i.title)}"></a>`:''}<span class="hand">${esc(i.type)}</span><h2>${esc(i.title)}</h2><p>${esc(i.description)}</p><p class="cost">${isFree(i)?'Free':esc(i.price)}</p><a class="btn" href="${esc(u)}"${out}>${isFree(i)?'Get it free':'Buy now ↗'}</a></div>`};
-const shopPage=`<article class="pg" id="p-shop" hidden><a class="back" href="#top">← Home</a><h1 class="d">${esc(shop.heading)}</h1><p style="font-size:20px;max-width:60ch">${esc(shop.intro)}</p><div class="prods">${[...(shop.items||[])].sort((a,b)=>isFree(a)-isFree(b)).map(product).join('')}</div></article>\n`;
+const shopPage=`<article class="pg" id="p-shop" hidden><a class="back" href="#top">← Home</a><h1 class="d">${esc(shop.heading)}</h1><p style="font-size:20px;max-width:60ch">${esc(shop.intro)}</p><div class="prods">${[...(shop.items||[])].sort((a,b)=>isFree(a)-isFree(b)).map(product).join('')}</div><h2 class="sub">Services</h2><div class="pays">${(pay.items||[]).map(i=>`<div class="payrow svcrow"><b>${esc(i.name)}</b><span>${esc(i.price)}</span><a class="btn o" href="#pay">Make a payment</a></div>`).join('')}</div></article>\n`;
 const s0=html.indexOf('<article class="pg');html=html.slice(0,s0)+shopPage+html.slice(s0);
 html=html.replace('"strategy-room"',()=>'"strategy-room","shop"');
 html=html.replace(/<header[\s\S]*?<\/header>/,h=>h.replace(/<a\b[^>]*href="#notes"/,m=>'<a href="#shop">Shop</a>'+m));
-html=html.replace('</head>',()=>`<style>.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 36px;margin-top:34px}.prod{display:flex;flex-direction:column;align-items:flex-start;max-width:360px}.prod img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:8px 8px 0 var(--pink);margin-bottom:20px}.prod .hand{font-size:24px;color:var(--blue)}.prod h2{font:400 27px/1.2 Shrikhand,serif;margin:4px 0 8px}.prod p{margin:0 0 10px;font-size:17px;line-height:1.55}.prod .cost{font:400 24px Shrikhand,serif}.prod .btn{margin-top:auto}</style></head>`);
-// purple ending card on sales pages: second button goes to the payment page
-html=html.replace(/<div class="sale">[\s\S]*?<\/article>/g,s=>s.replace(/<a\b[^>]*href="#contact"[^>]*>[\s\S]*?<\/a>/,'<a class="btn o" href="#pay">Make a payment</a>'));
+html=html.replace('</head>',()=>`<style>.payrow.svcrow{grid-template-columns:1fr 160px auto}@media(max-width:760px){.payrow.svcrow{grid-template-columns:1fr auto}.svcrow .btn{grid-column:1/-1;justify-self:start}}.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 36px;margin-top:34px}.prod{display:flex;flex-direction:column;align-items:flex-start;max-width:360px}.prod img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:8px 8px 0 var(--pink);margin-bottom:20px}.prod .hand{font-size:24px;color:var(--blue)}.prod h2{font:400 27px/1.2 Shrikhand,serif;margin:4px 0 8px}.prod p{margin:0 0 10px;font-size:17px;line-height:1.55}.prod .cost{font:400 24px Shrikhand,serif}.prod .btn{margin-top:auto}</style></head>`);
+// purple ending card: only inside sales pages, never on the home page
+html=html.replace(/<article class="pg svc" id="p-[\w-]+"[\s\S]*?<\/article>/g,page=>page.replace(/<div class="sale">[\s\S]*$/,s=>s.replace(/<a\b[^>]*href="#contact"[^>]*>[\s\S]*?<\/a>/,'<a class="btn o" href="#pay">Make a payment</a>')));
+// fixed-price services also get a button beside the price at the top
+for(const id of ['business-clarity','brand-identity','core-offering','product-development','ad-management','substack-email-design'])
+ html=html.replace(new RegExp(`<article class="pg svc" id="p-${id}"[\\s\\S]*?</article>`),page=>page.replace(/(<div class="cta"[^>]*>[\s\S]*?)(<\/div>)/,'$1 <a class="btn o" href="#pay">Make a payment</a>$2'));
 // colours and home section order
 const d=json('content/design.json');
 const blocks={};for(const id of d.order){const m=html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[\\s\\S]*?</section>`));if(m)blocks[id]=m[0]}
