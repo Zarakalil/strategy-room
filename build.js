@@ -52,29 +52,29 @@ html=html.replace(/href="#journal"/g,'href="#notes"').replace('"strategy-room"',
 const pay=json('content/payments.json');
 pay.items=pay.items||[];
 for(const [name,price,key] of [['Newsletter audit','$75','audit'],['Newsletter branding sprint','$250','sprint']])if(!pay.items.some(i=>i.name.toLowerCase().includes(key)))pay.items.push({name,price});
-const rows=(pay.items||[]).map(i=>`<div class="payrow"><b>${esc(i.name)}</b><span>${esc(i.price)}</span></div>`).join('');
-const payUrl=(pay.link||'').trim(),ok=/^https:\/\/(www\.)?paystack\.(com|shop)\//i.test(payUrl);
-const btn=ok?`<p>Enter the price of your service on the payment page.</p><a class="btn" href="${esc(payUrl)}" target="_blank" rel="noopener">Pay now ↗</a>`:`<a class="btn o" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call ↗</a>`;
-const payPage=`<article class="pg" id="p-pay" hidden><a class="back" href="#top">← Home</a><h1 class="d">${esc(pay.heading)}</h1><p style="font-size:20px;max-width:60ch">${esc(pay.intro)}</p><div class="pays">${rows}</div><div class="paygo">${btn}</div></article>\n`;
-const p0=html.indexOf('<article class="pg');html=html.slice(0,p0)+payPage+html.slice(p0);
-html=html.replace('"strategy-room"',()=>'"strategy-room","pay"').replace('</footer>',()=>'<p class="paylink"><a href="#pay">Make a payment</a></p></footer>');
-html=html.replace('</head>',()=>`<style>.pays{max-width:920px;margin-top:30px}.payrow{display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:center;padding:14px 0;font-size:19px}.paygo{margin-top:30px;font-size:18px}.paylink{text-align:center;width:100%}.paylink a{color:inherit}
-@media(max-width:760px){.payrow{grid-template-columns:1fr auto;gap:8px}}</style></head>`);
+// one click to checkout: a service's own link first, then the general one
+const valid=u=>/^https:\/\/(www\.)?(selar\.(co|com)|paystack\.(com|shop))\//i.test((u||'').trim())?u.trim():'';
+const payFor=name=>{const i=pay.items.find(x=>x.name.toLowerCase().startsWith(name.toLowerCase()));return valid(i&&i.link)||valid(pay.link)};
+const payBtn=u=>`<a class="btn o" href="${esc(u)}" target="_blank" rel="noopener">Make a payment</a>`;
+const callBtn='<a class="btn o" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call ↗</a>';
+html=html.replace('</head>',()=>`<style>.pays{max-width:920px;margin-top:30px}.payrow{display:grid;gap:20px;align-items:center;padding:14px 0;font-size:19px}</style></head>`);
 const shop=json('content/shop.json');
 const isFree=i=>/^(free|[^0-9]*0+(\.0+)?)?$/i.test(String(i.price||'').trim());
 const product=i=>{const u=(i.link||'').trim();if(!/^(https:\/\/|#[\w-]+$)/i.test(u))return '';
  const out=u[0]==='#'?'':' target="_blank" rel="noopener"';
  return `<div class="prod">${i.cover?`<a href="${esc(u)}"${out}><img src="${esc(i.cover)}" alt="${esc(i.title)}"></a>`:''}<span class="hand">${esc(i.type)}</span><h2>${esc(i.title)}</h2><p>${esc(i.description)}</p><p class="cost">${isFree(i)?'Free':esc(i.price)}</p><a class="btn" href="${esc(u)}"${out}>${isFree(i)?'Get it free':'Buy now ↗'}</a></div>`};
-const shopPage=`<article class="pg" id="p-shop" hidden><a class="back" href="#top">← Home</a><h1 class="d">${esc(shop.heading)}</h1><p style="font-size:20px;max-width:60ch">${esc(shop.intro)}</p><div class="prods">${[...(shop.items||[])].sort((a,b)=>isFree(a)-isFree(b)).map(product).join('')}</div><h2 class="sub">Services</h2><div class="pays">${(pay.items||[]).map(i=>`<div class="payrow svcrow"><b>${esc(i.name)}</b><span>${esc(i.price)}</span><a class="btn o" href="#pay">Make a payment</a></div>`).join('')}</div></article>\n`;
+const shopPage=`<article class="pg" id="p-shop" hidden><a class="back" href="#top">← Home</a><h1 class="d">${esc(shop.heading)}</h1><p style="font-size:20px;max-width:60ch">${esc(shop.intro)}</p><div class="prods">${[...(shop.items||[])].sort((a,b)=>isFree(a)-isFree(b)).map(product).join('')}</div><h2 class="sub">Services</h2><div class="pays">${(pay.items||[]).map(i=>`<div class="payrow svcrow"><b>${esc(i.name)}</b><span>${esc(i.price)}</span>${valid(i.link)||valid(pay.link)?payBtn(valid(i.link)||valid(pay.link)):callBtn}</div>`).join('')}</div></article>\n`;
 const s0=html.indexOf('<article class="pg');html=html.slice(0,s0)+shopPage+html.slice(s0);
 html=html.replace('"strategy-room"',()=>'"strategy-room","shop"');
 html=html.replace(/<header[\s\S]*?<\/header>/,h=>h.replace(/<a\b[^>]*href="#notes"/,m=>'<a href="#shop">Shop</a>'+m));
 html=html.replace('</head>',()=>`<style>.payrow.svcrow{grid-template-columns:1fr 160px auto}@media(max-width:760px){.payrow.svcrow{grid-template-columns:1fr auto}.svcrow .btn{grid-column:1/-1;justify-self:start}}.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 36px;margin-top:34px}.prod{display:flex;flex-direction:column;align-items:flex-start;max-width:360px}.prod img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:8px 8px 0 var(--pink);margin-bottom:20px}.prod .hand{font-size:24px;color:var(--blue)}.prod h2{font:400 27px/1.2 Shrikhand,serif;margin:4px 0 8px}.prod p{margin:0 0 10px;font-size:17px;line-height:1.55}.prod .cost{font:400 24px Shrikhand,serif}.prod .btn{margin-top:auto}</style></head>`);
-// purple ending card: only inside sales pages, never on the home page
-html=html.replace(/<article class="pg svc" id="p-[\w-]+"[\s\S]*?<\/article>/g,page=>page.replace(/<div class="sale">[\s\S]*$/,s=>s.replace(/<a\b[^>]*href="#contact"[^>]*>[\s\S]*?<\/a>/,'<a class="btn o" href="#pay">Make a payment</a>')));
-// fixed-price services also get a button beside the price at the top
-for(const id of ['business-clarity','brand-identity','core-offering','product-development','ad-management','substack-email-design'])
- html=html.replace(new RegExp(`<article class="pg svc" id="p-${id}"[\\s\\S]*?</article>`),page=>page.replace(/(<div class="cta"[^>]*>[\s\S]*?)(<\/div>)/,'$1 <a class="btn o" href="#pay">Make a payment</a>$2'));
+// sales pages: payment buttons go straight to checkout, and stay as they were if there is no link
+const names={'business-clarity':'Business clarity','brand-identity':'Brand identity','core-offering':'Core offering','product-development':'Product development','ad-management':'Ad management','substack-email-design':'Newsletter audit'};
+html=html.replace(/<article class="pg svc" id="p-([\w-]+)"[\s\S]*?<\/article>/g,(page,id)=>{
+ const fixed=names[id]&&id!=='substack-email-design', url=fixed?payFor(names[id]):valid(pay.link);
+ if(url) page=page.replace(/<div class="sale">[\s\S]*$/,s=>s.replace(/<a\b[^>]*href="#contact"[^>]*>[\s\S]*?<\/a>/,()=>payBtn(url)));
+ if(url&&names[id]) page=page.replace(/(<div class="cta"[^>]*>[\s\S]*?)(<\/div>)/,(m,a,z)=>a+' '+payBtn(url)+z);
+ return page});
 // colours and home section order
 const d=json('content/design.json');
 const blocks={};for(const id of d.order){const m=html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[\\s\\S]*?</section>`));if(m)blocks[id]=m[0]}
@@ -85,6 +85,32 @@ wanted.forEach((b,i)=>html=html.replace(`%%S${i}%%`,()=>b));
 const orig={"pink": "#c4a8e0", "red": "#643a65", "plum": "#1a0a2e", "blush": "#2a1445", "blue": "#2435e8"};
 const tmp={};for(const k in orig)if(/^#[0-9a-f]{6}$/i.test(d[k])&&d[k].toLowerCase()!==orig[k].toLowerCase()){html=html.replace(new RegExp(orig[k],'gi'),'%%C'+k+'%%');tmp[k]=d[k]}
 for(const k in tmp)html=html.split('%%C'+k+'%%').join(tmp[k]);
+// motion: scroll reveals, hover lift and a marker sweep; off for people who ask for reduced motion
+const motionCss=`<style>@media (prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+.rv{opacity:0;translate:0 28px}
+.rv.in{opacity:1;translate:0 0;transition:opacity .6s ease var(--d,0s),translate .6s cubic-bezier(.2,.7,.2,1) var(--d,0s),scale .25s ease,rotate .25s ease}
+.btn{transition:translate .2s ease,scale .2s ease}
+.btn:hover{translate:0 -3px}.btn:active{scale:.97}
+.sc,.wk .c,.jr article,.prod,.tile,#p-notes .lead{transition:scale .25s ease}
+.sc:hover,.wk .c:hover,.jr article:hover,.prod:hover,.tile:hover{scale:1.015}
+.wk .c img,.prod img,#p-notes img{transition:scale .5s ease}
+.wk .c:hover img,.prod:hover img,#p-notes .row:hover img,#p-notes .lead:hover img{scale:1.05}
+.wk .c .im{overflow:hidden}
+.hero h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero p{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
+.hero mark{display:inline-block;animation:sweep .7s .6s ease both}
+article.pg:not([hidden]){animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes sweep{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -5% -30% 0)}}
+}</style>`;
+const motionJs=`<script>(function(){
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+var els=document.querySelectorAll('section h2,.pg h2,.sc,.wk .c,.jr article,.prod,.payrow,.rel>div,#p-notes .lead,#p-notes .row,.sale,.hero2>img,.tile,.rows>div,.anat>div,.wl li');
+var io=new IntersectionObserver(function(list){var n=0;list.forEach(function(e){if(!e.isIntersecting)return;e.target.style.setProperty('--d',(n++%4)*0.09+'s');e.target.classList.add('in');io.unobserve(e.target)})},{threshold:0.08});
+els.forEach(function(el){el.classList.add('rv');io.observe(el)});
+})();</script>`;
+html=html.replace('</head>',()=>motionCss+'\n</head>').replace(/<\/body>/,()=>motionJs+'\n</body>');
 fs.rmSync('dist',{recursive:true,force:true});fs.mkdirSync('dist');
 fs.writeFileSync('dist/index.html',html);
 fs.cpSync('images','dist/images',{recursive:true});fs.cpSync('admin','dist/admin',{recursive:true});
