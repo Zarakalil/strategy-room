@@ -95,22 +95,27 @@ html{scroll-behavior:smooth}
 .btn{transition:translate .2s ease,scale .2s ease}
 .btn:hover{translate:0 -3px}.btn:active{scale:.97}
 .sc,.wk .c,.jr article,.prod,.tile,#p-notes .lead{transition:scale .25s ease}
-.sc:hover,.wk .c:hover,.jr article:hover,.prod:hover,.tile:hover{scale:1.015}
+.sc:hover,.wk .c:hover,.jr article:hover,.tile:hover{scale:1.015}
 .wk .c img,.prod img,#p-notes img{transition:scale .5s ease}
-.wk .c:hover img,.prod:hover img,#p-notes .row:hover img,#p-notes .lead:hover img{scale:1.05}
+.wk .c:hover img,#p-notes .row:hover img,#p-notes .lead:hover img{scale:1.05}
 .wk .c .im{overflow:hidden}
-.hero h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.hero p{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) both}
-.hero mark{display:inline-block;animation:sweep .7s .6s ease both}
+.hero h1{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero p{animation:rise .8s .15s cubic-bezier(.2,.7,.2,1) backwards}
+.hero mark{display:inline-block;animation:sweep .7s .6s ease backwards}
 article.pg:not([hidden]){animation:rise .45s ease both}
+.hero .art{z-index:2;animation:float 6s ease-in-out infinite alternate}
+.hero .art:nth-of-type(2n){animation-duration:7.5s;animation-delay:-3s}
+.hero .art:nth-of-type(3n){animation-duration:9s;animation-delay:-5s}
+.hero .cta{position:relative;z-index:3}
+@keyframes float{from{translate:0 -12px;rotate:-6deg}to{translate:0 14px;rotate:8deg}}
 @keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 @keyframes sweep{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -5% -30% 0)}}
 }</style>`;
 // boxes rise on hover (mouse and trackpad only)
 const riseCss=`<style>@media (hover:hover) and (prefers-reduced-motion:no-preference){
 :is(.sc,.wk .c,.jr article,.prod,.tile,.rel>div,.sale,.anat>div,.exp .rows>div,.rows>div,.rl3 li,.payrow,#p-notes .row,#p-notes .lead,#sounds-like-you .sale,.wl li){transition:translate .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,scale .25s ease,opacity .6s ease}
-:is(.sc,.wk .c,.jr article,.tile,.prod,#p-notes .lead,#how .w>div>div):hover,.rv.in:is(.sc,.wk .c,.jr article,.tile,.prod,#p-notes .lead):hover{translate:0 -10px;box-shadow:0 18px 32px rgba(26,10,46,.18)}
-.prod:hover{box-shadow:none}.prod:hover img{box-shadow:12px 16px 0 var(--pink)}
+:is(.sc,.wk .c,.jr article,.tile,#p-notes .lead,#how .w>div>div):hover,.rv.in:is(.sc,.wk .c,.jr article,.tile,#p-notes .lead):hover{translate:0 -10px;box-shadow:0 18px 32px rgba(26,10,46,.18)}
+.prod img{transition:translate .3s ease,box-shadow .3s ease,scale .3s ease}.prod:has(img:hover) img{translate:0 -10px;box-shadow:12px 18px 0 var(--pink)}
 :is(.rel>div,.anat>div,.rows>div,.rl3 li,.payrow,#p-notes .row,.wl li):hover,.rv.in:is(.rel>div,.anat>div,.rows>div,.payrow,#p-notes .row):hover{translate:0 -5px}
 .hero2>img{transition:scale .5s ease}.hero2>img:hover{scale:1.025}
 .go,a.tile .lab{display:inline-block;transition:translate .25s ease}.rows>div:hover .go{translate:8px 0}.tile:hover .lab{translate:0 -6px}
