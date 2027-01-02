@@ -7720,6 +7720,12 @@
          "label": "Selar link",
          "widget": "string",
          "required": false
+        },
+        {
+         "name": "description",
+         "label": "Short description (Shop page)",
+         "widget": "text",
+         "required": false
         }
        ]
       }

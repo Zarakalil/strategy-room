@@ -63,7 +63,40 @@ const isFree=i=>/^(free|[^0-9]*0+(\.0+)?)?$/i.test(String(i.price||'').trim());
 const product=i=>{const u=(i.link||'').trim();if(!/^(https:\/\/|#[\w-]+$)/i.test(u))return '';
  const out=u[0]==='#'?'':' target="_blank" rel="noopener"';
  return `<div class="prod">${i.cover?`<a href="${esc(u)}"${out}><img src="${esc(i.cover)}" alt="${esc(i.title)}"></a>`:''}<span class="hand">${esc(i.type)}</span><h2>${esc(i.title)}</h2><p>${esc(i.description)}</p><p class="cost">${isFree(i)?'Free':esc(i.price)}</p><a class="btn" href="${esc(u)}"${out}>${isFree(i)?'Get it free':'Buy now ↗'}</a></div>`};
-const shopPage=`<article class="pg" id="p-shop" hidden><a class="back" href="#top">← Home</a><h1 class="d">${esc(shop.heading)}</h1><p style="font-size:20px;max-width:60ch">${esc(shop.intro)}</p><div class="prods">${[...(shop.items||[])].sort((a,b)=>isFree(a)-isFree(b)).map(product).join('')}</div><h2 class="sub">Services</h2><div class="pays">${(pay.items||[]).map(i=>`<div class="payrow svcrow"><b>${esc(i.name)}</b><span>${esc(i.price)}</span>${valid(i.link)||valid(pay.link)?payBtn(valid(i.link)||valid(pay.link)):callBtn}</div>`).join('')}</div></article>\n`;
+const DESC={'Business clarity':'A consultation to work out what to offer and what to do next.','Brand strategy':'Who your brand is for, why they should choose you and how it speaks.','Brand identity':'Your logo, colours, fonts and a guide to using them.','The full brand kit':'Brand identity, website, newsletter kit and templates, designed together.','Website design':'A website that shows what you do and how to hire or buy from you.','Newsletter audit':'A review of your publication, with a step-by-step plan.','Newsletter branding sprint':'The core visuals for your newsletter, ready to use.','Full newsletter build':'Your publication and its emails, designed to match your brand.','Ad management':'Meta and Google ads, planned, run and improved for you.','Social media management':'Your social media, managed for you each month.','Single flyer':'One flyer for an event, launch or offer.','Five flyers':'A set of five for events, launches or offers.','Full set of social media templates':'Post templates in your brand, ready to reuse.'};
+const GROUPS=[['Your newsletter',/newsletter/i],['Find your direction',/clarity|strategy|product development/i],['Keep it running',/management/i],['Build your brand',/identity|brand kit|website/i],['Single design pieces',/./]];
+const ORDER=['Find your direction','Build your brand','Your newsletter','Keep it running','Single design pieces'];
+const groupOf=i=>GROUPS.find(g=>g[1].test(i.name))[0];
+const live=i=>/^(https:\/\/|#[\w-]+$)/i.test((i.link||'').trim());
+const go=(i,text,cls)=>{const u=i.link.trim();return `<a class="${cls}" href="${esc(u)}"${u[0]==='#'?'':' target="_blank" rel="noopener"'}>${text}</a>`};
+const all=(shop.items||[]).filter(live),free=all.filter(isFree),paid=all.filter(i=>!isFree(i));
+const star=free[0];
+const banner=star?`<div class="sh-top" id="sh-free"><div class="sh-hero"><div><p class="hand">start here, it’s free</p><h2>${esc(star.title)}</h2><p>${esc(star.description)}</p>${go(star,'Get it free','btn')}</div><div class="sh-cover"><small>FREE ${esc(star.type).toUpperCase()}</small><b>${esc(star.title)}</b><span>${esc(star.description)}</span><i>The Strategy Room</i></div></div>${free.length>1?`<div class="sh-shelf"><p class="hand">more on the free shelf</p><div>${free.slice(1).map(i=>`<div class="sh-mini">${go(i,`<small>${esc(i.type).toUpperCase()}</small><b>${esc(i.title)}</b>`,'sh-card')}<strong>${esc(i.title)}</strong>${go(i,'Get it free →','sh-get')}</div>`).join('')}</div></div>`:''}</div>`:'';
+const row=(name,desc,price,link)=>`<div class="shrow"><div><b>${esc(name)}</b><small>${esc(desc)}</small></div><span>${esc(price)}</span>${link}</div>`;
+const groups=ORDER.map(g=>({g,rows:(pay.items||[]).filter(i=>groupOf(i)===g).sort((a,b)=>g==='Your newsletter'?parseInt(a.price.replace(/\D/g,''))-parseInt(b.price.replace(/\D/g,'')):0).map(i=>{const u=valid(i.link)||valid(pay.link);return row(i.name,i.description||DESC[i.name]||'',i.price,u?`<a class="go2" href="${esc(u)}" target="_blank" rel="noopener">Buy →</a>`:'<a class="go2" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call →</a>')})})).filter(x=>x.rows.length);
+if(paid.length)groups.push({g:'Books and classes',rows:paid.map(i=>row(i.title,i.description||'',i.price,go(i,'Buy →','go2')))});
+const slug=g=>'sh-'+g.toLowerCase().replace(/\W+/g,'-');
+const shopPage=`<article class="pg" id="p-shop" hidden>${banner}<div class="sh-body"><nav class="sh-nav"><h1>${esc(shop.heading)}</h1><p class="hand">browse by need</p>${(star?[['Free','sh-free']]:[]).concat(groups.map(x=>[x.g,slug(x.g)])).map(([n,id])=>`<button type="button" data-sh="${id}">${esc(n)}</button>`).join('')}</nav><div>${groups.map(x=>`<section class="sh-group" id="${slug(x.g)}"><h2>${esc(x.g)}</h2>${x.rows.join('')}</section>`).join('')}</div></div></article>\n`;
+html=html.replace('</body>',()=>`<script>document.addEventListener('click',function(e){var b=e.target.closest('[data-sh]');if(b)document.getElementById(b.getAttribute('data-sh')).scrollIntoView({behavior:'smooth',block:'start'})});</script>\n</body>`);
+html=html.replace('</head>',()=>`<style>
+#p-shop{max-width:none;width:auto;margin:0;padding:0;background:#efe7f8}
+.sh-top{background:var(--red);color:#fff;padding:56px max(5vw,calc((100% - 1200px)/2)) 40px;scroll-margin-top:80px}
+.sh-hero{display:grid;grid-template-columns:1fr 300px;gap:60px;align-items:center}
+.sh-hero .hand{font-size:32px;color:var(--pink);margin:0}.sh-hero h2{font:400 clamp(36px,5vw,64px)/1.1 Shrikhand,serif;color:#fff;margin:8px 0 14px}.sh-hero p{font-size:20px}
+.sh-cover{rotate:3deg;border:3px solid var(--pink);border-radius:18px;box-shadow:14px 16px 0 var(--pink);display:flex;flex-direction:column;min-height:340px;overflow:hidden;transition:rotate .3s ease,translate .3s ease}
+.sh-cover:hover{rotate:0deg;translate:0 -8px}.sh-cover>*{padding:0 28px}.sh-cover small{padding-top:28px;color:var(--pink)}.sh-cover b{font:400 32px/1.15 Shrikhand,serif;margin:10px 0}.sh-cover span{color:var(--pink);font-size:15px}.sh-cover i{margin-top:auto;background:var(--plum);padding:18px 28px 30px;font-style:normal;font-size:13px}
+.sh-shelf{display:grid;grid-template-columns:120px 1fr;gap:20px;margin-top:40px}.sh-shelf>.hand{font-size:24px;color:var(--pink);margin:0}
+.sh-shelf>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:26px}.sh-mini{display:flex;flex-direction:column;gap:6px}
+.sh-card{display:block;background:var(--blush);border-radius:14px;box-shadow:6px 6px 0 var(--pink);padding:16px;min-height:110px;text-decoration:none;color:var(--red);transition:translate .25s ease}.sh-card:hover{translate:0 -6px}
+.sh-card small{display:block;font-size:11px;font-weight:700}.sh-card b{display:block;font:400 19px/1.2 Shrikhand,serif;margin-top:6px}.sh-get{color:var(--pink);text-decoration:none}
+.sh-body{display:grid;grid-template-columns:250px 1fr;gap:56px;padding:64px max(5vw,calc((100% - 1200px)/2))}
+.sh-nav{position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;align-items:flex-start}.sh-nav h1{font:400 72px/1 Shrikhand,serif;color:var(--red);margin:0}.sh-nav .hand{font-size:28px;color:var(--blue);margin:6px 0 20px}
+.sh-nav button{background:none;border:0;padding:9px 0;font:700 17px 'DM Sans',sans-serif;color:var(--red);cursor:pointer;text-align:left;transition:translate .2s ease}.sh-nav button:hover{translate:6px 0;color:var(--blue)}
+.sh-group{margin:0 0 48px;padding:0;scroll-margin-top:100px}.sh-group h2{font:400 36px/1.2 Shrikhand,serif;color:var(--red);margin:0 0 18px}
+.shrow{display:grid;grid-template-columns:1fr auto 110px;gap:18px;align-items:start;padding:11px 14px;margin:0 -14px;border-radius:14px;transition:background .25s ease,translate .25s ease}
+.shrow:hover{background:#fff;translate:0 -4px}.shrow small{display:block;font-size:15px;opacity:.75}.shrow>span{font-weight:700;white-space:nowrap}.go2{font-weight:700;color:var(--blue);text-decoration:none;text-align:right}
+@media(max-width:760px){.sh-hero,.sh-body,.sh-shelf{grid-template-columns:1fr;gap:24px}.sh-cover{max-width:280px}.sh-body{padding-top:40px;padding-bottom:40px}.sh-nav{position:static;flex-flow:row wrap;column-gap:18px}.sh-nav h1,.sh-nav .hand{width:100%}.shrow{grid-template-columns:1fr auto;gap:4px 14px}.shrow>div{grid-column:1/-1}.go2{justify-self:end}}
+</style></head>`);
 const s0=html.indexOf('<article class="pg');html=html.slice(0,s0)+shopPage+html.slice(s0);
 html=html.replace('"strategy-room"',()=>'"strategy-room","shop"');
 html=html.replace(/<header[\s\S]*?<\/header>/,h=>h.replace(/<a\b[^>]*href="#notes"/,m=>'<a href="#shop">Shop</a>'+m));
@@ -135,3 +168,5 @@ fs.cpSync('images','dist/images',{recursive:true});fs.cpSync('admin','dist/admin
 fs.copyFileSync('node_modules/@sveltia/cms/dist/sveltia-cms.js','dist/admin/sveltia-cms.js');
 
 for(const f of fs.readdirSync('.'))if(/\.pdf$/i.test(f))fs.copyFileSync(f,'dist/'+f);
+
+fs.writeFileSync('dist/robots.txt','User-agent: *\nAllow: /\nDisallow: /admin/\n');
