@@ -934,6 +934,18 @@
      "file": "content/pages/newsletter-offer.json",
      "fields": [
       {
+       "name": "price1",
+       "label": "Price: Newsletter audit ($50)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price2",
+       "label": "Price: Branding sprint ($250)",
+       "widget": "string",
+       "required": false
+      },
+      {
        "name": "text001",
        "required": false,
        "label": "introductory rates",
@@ -1595,6 +1607,12 @@
      "file": "content/pages/business-clarity.json",
      "fields": [
       {
+       "name": "price1",
+       "label": "Price: Know exactly what to do next in your bus ($100)",
+       "widget": "string",
+       "required": false
+      },
+      {
        "name": "text001",
        "required": false,
        "label": "← All offerings",
@@ -2010,6 +2028,12 @@
      "label": "Core Offering",
      "file": "content/pages/core-offering.json",
      "fields": [
+      {
+       "name": "price1",
+       "label": "Price: Your whole brand, designed together. ($1,500)",
+       "widget": "string",
+       "required": false
+      },
       {
        "name": "text001",
        "required": false,
@@ -2637,6 +2661,30 @@
      "label": "Offerings",
      "file": "content/pages/offerings.json",
      "fields": [
+      {
+       "name": "price1",
+       "label": "Price: I have so many ideas I can’t pick one. ($100)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price2",
+       "label": "Price: I want the whole thing done. ($1,500)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price3",
+       "label": "Price: Quoted per project ($1,500)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price4",
+       "label": "Price: See details → ($100)",
+       "widget": "string",
+       "required": false
+      },
       {
        "name": "text001",
        "required": false,
@@ -3462,6 +3510,42 @@
      "file": "content/pages/business-expansion.json",
      "fields": [
       {
+       "name": "price1",
+       "label": "Price: Add these if you need them. ($20)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price2",
+       "label": "Price: Single flyer ($70)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price3",
+       "label": "Price: Five flyers ($50)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price4",
+       "label": "Price: Business card ($500)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price5",
+       "label": "Price: Full set of print designs ($20)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price6",
+       "label": "Price: One social media template ($100)",
+       "widget": "string",
+       "required": false
+      },
+      {
        "name": "text001",
        "required": false,
        "label": "← All offerings",
@@ -3714,6 +3798,12 @@
      "label": "Brand Strategy",
      "file": "content/pages/brand-strategy.json",
      "fields": [
+      {
+       "name": "price1",
+       "label": "Price: What you get. ($350)",
+       "widget": "string",
+       "required": false
+      },
       {
        "name": "text001",
        "required": false,
@@ -4111,6 +4201,12 @@
      "label": "Brand Identity",
      "file": "content/pages/brand-identity.json",
      "fields": [
+      {
+       "name": "price1",
+       "label": "Price: What you get. ($250)",
+       "widget": "string",
+       "required": false
+      },
       {
        "name": "text001",
        "required": false,
@@ -4935,6 +5031,18 @@
      "label": "Substack Email Design",
      "file": "content/pages/substack-email-design.json",
      "fields": [
+      {
+       "name": "price1",
+       "label": "Price: What you get. ($50)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "price2",
+       "label": "Price: You have a brand, but your newsletter do ($250)",
+       "widget": "string",
+       "required": false
+      },
       {
        "name": "text001",
        "required": false,

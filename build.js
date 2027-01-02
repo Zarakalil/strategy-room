@@ -54,7 +54,7 @@ pay.items=pay.items||[];
 for(const [name,price,key] of [['Newsletter audit','$75','audit'],['Newsletter branding sprint','$250','sprint']])if(!pay.items.some(i=>i.name.toLowerCase().includes(key)))pay.items.push({name,price});
 // one click to checkout: a service's own link first, then the general one
 const valid=u=>/^https:\/\/(www\.)?(selar\.(co|com)|paystack\.(com|shop))\//i.test((u||'').trim())?u.trim():'';
-const payFor=name=>{const i=pay.items.find(x=>x.name.toLowerCase().startsWith(name.toLowerCase()));return valid(i&&i.link)||valid(pay.link)};
+const payFor=name=>{const i=pay.items.find(x=>x.name.toLowerCase().includes(name.toLowerCase()));return valid(i&&i.link)||valid(pay.link)};
 const payBtn=u=>`<a class="btn o" href="${esc(u)}" target="_blank" rel="noopener">Make a payment</a>`;
 const callBtn='<a class="btn o" href="https://calendly.com/officialzarafasan" target="_blank" rel="noopener">Book a call ↗</a>';
 html=html.replace('</head>',()=>`<style>.pays{max-width:920px;margin-top:30px}.payrow{display:grid;gap:20px;align-items:center;padding:14px 0;font-size:19px}</style></head>`);
@@ -69,12 +69,14 @@ html=html.replace('"strategy-room"',()=>'"strategy-room","shop"');
 html=html.replace(/<header[\s\S]*?<\/header>/,h=>h.replace(/<a\b[^>]*href="#notes"/,m=>'<a href="#shop">Shop</a>'+m));
 html=html.replace('</head>',()=>`<style>.payrow.svcrow{grid-template-columns:1fr 160px auto}@media(max-width:760px){.payrow.svcrow{grid-template-columns:1fr auto}.svcrow .btn{grid-column:1/-1;justify-self:start}}.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:48px 36px;margin-top:34px}.prod{display:flex;flex-direction:column;align-items:flex-start;max-width:360px}.prod img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;box-shadow:8px 8px 0 var(--pink);margin-bottom:20px}.prod .hand{font-size:24px;color:var(--blue)}.prod h2{font:400 27px/1.2 Shrikhand,serif;margin:4px 0 8px}.prod p{margin:0 0 10px;font-size:17px;line-height:1.55}.prod .cost{font:400 24px Shrikhand,serif}.prod .btn{margin-top:auto}</style></head>`);
 // sales pages: payment buttons go straight to checkout, and stay as they were if there is no link
-const names={'business-clarity':'Business clarity','brand-identity':'Brand identity','core-offering':'Core offering','product-development':'Product development','ad-management':'Ad management','substack-email-design':'Newsletter audit'};
+const names={'business-clarity':'Business clarity','brand-identity':'Brand identity','core-offering':'full brand kit','brand-strategy':'Brand strategy','website-design':'Website design','product-development':'Product development','ad-management':'Ad management','substack-email-design':'Newsletter audit'};
 html=html.replace(/<article class="pg svc" id="p-([\w-]+)"[\s\S]*?<\/article>/g,(page,id)=>{
  const fixed=names[id]&&id!=='substack-email-design', url=fixed?payFor(names[id]):valid(pay.link);
  if(url) page=page.replace(/<div class="sale">[\s\S]*$/,s=>s.replace(/<a\b[^>]*href="#contact"[^>]*>[\s\S]*?<\/a>/,()=>payBtn(url)));
  if(url&&names[id]) page=page.replace(/(<div class="cta"[^>]*>[\s\S]*?)(<\/div>)/,(m,a,z)=>a+' '+payBtn(url)+z);
  return page});
+html=html.replace(/<article class="pg svc" id="p-substack-email-design"[\s\S]*?<\/article>/,page=>{let n=0;const tiers=['Newsletter audit','branding sprint','newsletter build'];
+ return page.replace(/(<div class="sc[^"]*"><h3>[^<]*<\/h3><span class="pr">[\s\S]*?)(<\/div>)/g,(m,a,z)=>{const u=tiers[n]?payFor(tiers[n]):'';n++;return a+(u?'<p>'+payBtn(u)+'</p>':'')+z})});
 // colours and home section order
 const d=json('content/design.json');
 const blocks={};for(const id of d.order){const m=html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[\\s\\S]*?</section>`));if(m)blocks[id]=m[0]}
@@ -104,6 +106,17 @@ article.pg:not([hidden]){animation:rise .45s ease both}
 @keyframes rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
 @keyframes sweep{from{clip-path:inset(-30% 100% -30% 0)}to{clip-path:inset(-30% -5% -30% 0)}}
 }</style>`;
+// boxes rise on hover (mouse and trackpad only)
+const riseCss=`<style>@media (hover:hover) and (prefers-reduced-motion:no-preference){
+:is(.sc,.wk .c,.jr article,.prod,.tile,.rel>div,.sale,.anat>div,.exp .rows>div,.rows>div,.rl3 li,.payrow,#p-notes .row,#p-notes .lead,#sounds-like-you .sale,.wl li){transition:translate .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s ease,scale .25s ease,opacity .6s ease}
+:is(.sc,.wk .c,.jr article,.tile,.prod,#p-notes .lead,#how .w>div>div):hover,.rv.in:is(.sc,.wk .c,.jr article,.tile,.prod,#p-notes .lead):hover{translate:0 -10px;box-shadow:0 18px 32px rgba(26,10,46,.18)}
+.prod:hover{box-shadow:none}.prod:hover img{box-shadow:12px 16px 0 var(--pink)}
+:is(.rel>div,.anat>div,.rows>div,.rl3 li,.payrow,#p-notes .row,.wl li):hover,.rv.in:is(.rel>div,.anat>div,.rows>div,.payrow,#p-notes .row):hover{translate:0 -5px}
+.hero2>img{transition:scale .5s ease}.hero2>img:hover{scale:1.025}
+.go,a.tile .lab{display:inline-block;transition:translate .25s ease}.rows>div:hover .go{translate:8px 0}.tile:hover .lab{translate:0 -6px}
+header a{transition:translate .2s ease}header a:hover{translate:0 -2px}
+}</style>`;
+html=html.replace('</body>',()=>riseCss+'\n</body>');
 const motionJs=`<script>(function(){
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
 var els=document.querySelectorAll('section h2,.pg h2,.sc,.wk .c,.jr article,.prod,.payrow,.rel>div,#p-notes .lead,#p-notes .row,.sale,.hero2>img,.tile,.rows>div,.anat>div,.wl li');

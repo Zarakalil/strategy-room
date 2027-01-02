@@ -1,72 +1,72 @@
 {
-  "heading": "Make a payment",
-  "intro": "Choose your service. If you’re not sure which one you need, book a call first.",
-  "link": "https://paystack.shop/pay/thestrategyroom",
-  "items": [
-    {
-      "name": "Business clarity",
-      "price": "$200",
-      "link": "https://selar.com/95884584j1"
-    },
-    {
-      "name": "Brand identity",
-      "price": "$500",
-      "link": "https://selar.com/649x287mw7"
-    },
-    {
-      "name": "The full brand kit",
-      "price": "$1,500",
-      "link": "https://selar.com/871811188d"
-    },
-    {
-      "name": "Ad management",
-      "price": "$250 a month",
-      "link": "https://selar.com/17675cq152"
-    },
-    {
-      "name": "Social media management",
-      "price": "$400 a month",
-      "link": "https://selar.com/j68151o1do"
-    },
-    {
-      "name": "Single flyer",
-      "price": "$20",
-      "link": "https://selar.com/n1q2p76a65"
-    },
-    {
-      "name": "Five flyers",
-      "price": "$70",
-      "link": "https://selar.com/88o26810z8"
-    },
-    {
-      "name": "Full set of social media templates",
-      "price": "$100",
-      "link": "https://selar.com/874411188d"
-    },
-    {
-      "name": "Brand strategy",
-      "price": "$350",
-      "link": "https://selar.com/63jv453717"
-    },
-    {
-      "name": "Website design",
-      "price": "$750",
-      "link": "https://selar.com/x798198976"
-    },
-    {
-      "name": "Full newsletter build",
-      "price": "$500",
-      "link": "https://selar.com/s89h178279"
-    },
-    {
-      "name": "Newsletter branding sprint",
-      "price": "$250",
-      "link": "https://selar.com/r711em5177"
-    },
-    {
-      "name": "Newsletter audit",
-      "price": "$50",
-      "link": "https://selar.com/r10812b98i"
-    }
-  ]
+ "heading": "Make a payment",
+ "intro": "Choose your service. If you’re not sure which one you need, book a call first.",
+ "link": "",
+ "items": [
+  {
+   "name": "Business clarity",
+   "price": "$100",
+   "link": "https://selar.com/95884584j1"
+  },
+  {
+   "name": "Brand identity",
+   "price": "$250",
+   "link": "https://selar.com/649x287mw7"
+  },
+  {
+   "name": "The full brand kit",
+   "price": "$1,500",
+   "link": "https://selar.com/871811188d"
+  },
+  {
+   "name": "Ad management",
+   "price": "$250 a month",
+   "link": "https://selar.com/17675cq152"
+  },
+  {
+   "name": "Social media management",
+   "price": "$400 a month",
+   "link": "https://selar.com/j68151o1do"
+  },
+  {
+   "name": "Single flyer",
+   "price": "$20",
+   "link": "https://selar.com/n1q2p76a65"
+  },
+  {
+   "name": "Five flyers",
+   "price": "$70",
+   "link": "https://selar.com/88o26810z8"
+  },
+  {
+   "name": "Full set of social media templates",
+   "price": "$100",
+   "link": "https://selar.com/874411188d"
+  },
+  {
+   "name": "Brand strategy",
+   "price": "$350",
+   "link": "https://selar.com/63jv453717"
+  },
+  {
+   "name": "Website design",
+   "price": "$750",
+   "link": "https://selar.com/x798198976"
+  },
+  {
+   "name": "Full newsletter build",
+   "price": "$500",
+   "link": "https://selar.com/s89h178279"
+  },
+  {
+   "name": "Newsletter branding sprint",
+   "price": "$250",
+   "link": "https://selar.com/r711em5177"
+  },
+  {
+   "name": "Newsletter audit",
+   "price": "$50",
+   "link": "https://selar.com/r10812b98i"
+  }
+ ]
 }
